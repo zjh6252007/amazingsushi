@@ -1,0 +1,288 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Order Takeout | Amazing Sushi AYCE, Orlando</title>
+  <meta name="description" content="Order sushi, rolls and hibachi for pickup from Amazing Sushi AYCE, 6275 Westwood Blvd, Orlando, FL 32821.">
+  <!-- Preview page: kept out of search results until online ordering really works -->
+  <meta name="robots" content="noindex">
+  <meta name="theme-color" content="#292A2D">
+  <link rel="icon" href="favicon.ico" sizes="any">
+  <link rel="apple-touch-icon" href="apple-touch-icon.png">
+  <link rel="manifest" href="site.webmanifest">
+
+  <link rel="preload" href="assets/fonts/bricolage-grotesque-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/figtree-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="assets/css/styles.css">
+  <link rel="stylesheet" href="assets/css/order.css">
+
+  <!-- main.js: hours, notice bar, mobile menu. menu-data.js: the dishes. order.js: the order ticket. -->
+  <script src="assets/js/main.js" defer></script>
+  <script src="assets/js/menu-data.js" defer></script>
+  <script src="assets/js/order.js" defer></script>
+</head>
+<body>
+
+<svg class="sprite" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false">
+  <symbol id="i-phone" viewBox="0 0 24 24"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z"/></symbol>
+  <symbol id="i-pin" viewBox="0 0 24 24"><path d="M12 21s7-6.1 7-11a7 7 0 1 0-14 0c0 4.9 7 11 7 11z"/><circle cx="12" cy="10" r="2.5"/></symbol>
+  <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></symbol>
+  <symbol id="i-bag" viewBox="0 0 24 24"><path d="M6 8h12l1 12H5L6 8z"/><path d="M9 8V7a3 3 0 0 1 6 0v1"/></symbol>
+  <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+  <symbol id="i-minus" viewBox="0 0 24 24"><path d="M5 12h14"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12.5 4.5 4.5L19 7.5"/></symbol>
+  <symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></symbol>
+  <symbol id="i-close" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></symbol>
+  <symbol id="i-facebook" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M13.5 21v-7.5h2.6l.4-3h-3V8.600c0-.9.3-1.500 1.500-1.500h1.600V4.400c-.3 0-1.200-.1-2.300-.1-2.300 0-3.800 1.400-3.800 3.900v2.300H8v3h2.500V21h3z"/></symbol>
+  <symbol id="i-instagram" viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="4.5"/><circle cx="12" cy="12" r="3.600"/><circle cx="16.600" cy="7.400" r=".7" fill="currentColor" stroke="none"/></symbol>
+</svg>
+
+<a class="skip-link" href="#main">Skip to content</a>
+
+<!-- Preview strip: shown while DEMO is true at the top of assets/js/order.js -->
+<div class="demo-strip" id="demo-strip">
+  <p class="wrap"><strong>Preview</strong>Demo orders are not sent to the restaurant. Dish images are illustrative, not restaurant photos.</p>
+</div>
+
+<!-- Notice bar: the text and dates are set at the top of assets/js/main.js -->
+<div class="notice" id="notice" role="status" hidden>
+  <p class="wrap notice-text" id="notice-text"></p>
+</div>
+
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="brand" href="index.html" aria-label="Amazing Sushi AYCE, home">
+      <img src="assets/img/logo.png" width="210" height="70" alt="Amazing Sushi AYCE">
+    </a>
+
+    <nav class="nav" id="site-nav" aria-label="Main">
+      <a href="menu.html">Dine-in menu</a>
+      <a href="index.html#gallery">Gallery</a>
+      <a href="index.html#about">About</a>
+      <a href="index.html#reviews">Reviews</a>
+      <a href="#visit">Visit</a>
+    </nav>
+
+    <div class="header-actions">
+      <a class="header-tel" href="tel:+14079883491">
+        <svg class="icon" aria-hidden="true"><use href="#i-phone"/></svg>
+        (407) 988-3491
+      </a>
+      <button class="menu-toggle" type="button" aria-controls="site-nav" aria-expanded="false" aria-label="Open menu">
+        <svg class="icon icon-open" aria-hidden="true"><use href="#i-menu"/></svg>
+        <svg class="icon icon-close" aria-hidden="true"><use href="#i-close"/></svg>
+      </button>
+    </div>
+  </div>
+</header>
+
+<main id="main" class="order-page">
+  <div class="wrap order-layout">
+
+    <div class="order-main">
+      <div class="order-head">
+        <div class="order-head-copy">
+          <p class="status" id="open-status">
+            <span class="status-dot" aria-hidden="true"></span>
+            <span class="status-text">Open daily from 12:00 PM</span>
+          </p>
+
+          <h1>
+            <span class="eyebrow">Takeout, pickup only</span>
+            <span class="display order-title">Order takeout.</span>
+          </h1>
+
+          <ul class="order-meta">
+            <li>
+              <svg class="icon" aria-hidden="true"><use href="#i-clock"/></svg>
+              <span id="pickup-estimate">Ready about 20 minutes after you order</span>
+            </li>
+            <li>
+              <svg class="icon" aria-hidden="true"><use href="#i-pin"/></svg>
+              <span>Pick up at <a href="https://www.google.com/maps/dir/?api=1&amp;destination=6275+Westwood+Blvd%2C+Orlando%2C+FL+32821" target="_blank" rel="noopener">6275 Westwood Blvd, Orlando</a></span>
+            </li>
+            <li>
+              <svg class="icon" aria-hidden="true"><use href="#i-bag"/></svg>
+              <span>Pay at the restaurant when you pick up</span>
+            </li>
+          </ul>
+        </div>
+
+        <div class="order-plates" aria-hidden="true">
+          <div class="plate plate-1"><img src="assets/img/sushi-bar/maki-platter-640.webp" width="640" height="426" alt=""></div>
+          <div class="plate plate-2"><img src="assets/img/sushi-bar/mango-roll-640.webp" width="640" height="426" alt=""></div>
+          <div class="plate plate-3"><img src="assets/img/sushi-bar/nigiri-selection-640.webp" width="640" height="426" alt=""></div>
+        </div>
+      </div>
+
+      <nav class="cat-nav" aria-label="Menu sections">
+        <ul id="cat-list"></ul>
+      </nav>
+
+      <!-- The menu is built by order.js from assets/js/menu-data.js -->
+      <div id="menu">
+        <noscript>
+          <p class="menu-fallback">Online ordering needs JavaScript. To place a takeout order, call <a href="tel:+14079883491">(407) 988-3491</a>.</p>
+        </noscript>
+      </div>
+
+      <div class="menu-footnotes">
+        <p>Have a food allergy? Tell us in the order notes, or call <a href="tel:+14079883491">(407) 988-3491</a> before you order.</p>
+        <p>Consuming raw or undercooked meats, poultry, seafood, shellfish or eggs may increase your risk of foodborne illness.</p>
+      </div>
+    </div>
+
+    <aside class="order-side" id="order-side" aria-label="Your order">
+
+      <section class="ticket ticket-dinner order-ticket" id="order" aria-labelledby="order-heading" tabindex="-1">
+        <div class="ticket-main">
+          <div class="ticket-top">
+            <h2 class="ticket-title display" id="order-heading">Your order</h2>
+            <span class="count-pill" id="order-count">0 items</span>
+          </div>
+
+          <p class="order-empty" id="order-empty">Nothing here yet. Add a dish from the menu to start your order.</p>
+          <ul class="order-lines" id="order-lines"></ul>
+
+          <dl class="kid-prices order-totals" id="order-totals" hidden>
+            <div><dt>Subtotal</dt><dd id="sum-subtotal">$0.00</dd></div>
+            <div><dt id="sum-tax-label">Estimated tax</dt><dd id="sum-tax">$0.00</dd></div>
+            <div class="order-total"><dt>Total</dt><dd id="sum-total">$0.00</dd></div>
+          </dl>
+        </div>
+
+        <div class="ticket-tear" id="order-tear" aria-hidden="true" hidden></div>
+
+        <div class="ticket-stub" id="order-stub" hidden>
+          <h3 class="stub-title">Pickup details</h3>
+
+          <p class="order-closed" id="order-closed" hidden>Online ordering is not available right now. Please call <a href="tel:+14079883491">(407) 988-3491</a>.</p>
+
+          <form class="order-form" id="order-form" novalidate>
+            <div class="field">
+              <label for="pickup-time">Pickup time</label>
+              <select id="pickup-time" name="pickup-time"></select>
+            </div>
+            <div class="field">
+              <label for="cust-name">Name for the order</label>
+              <input id="cust-name" name="name" type="text" autocomplete="name" maxlength="60" aria-describedby="err-name">
+              <p class="field-error" id="err-name" hidden></p>
+            </div>
+            <div class="field">
+              <label for="cust-phone">Phone</label>
+              <input id="cust-phone" name="tel" type="tel" inputmode="tel" autocomplete="tel" maxlength="24" aria-describedby="hint-phone err-phone">
+              <p class="field-hint" id="hint-phone">Only used if we have a question about this order.</p>
+              <p class="field-error" id="err-phone" hidden></p>
+            </div>
+            <div class="field">
+              <label for="order-notes">Notes <span class="optional">(optional)</span></label>
+              <textarea id="order-notes" name="notes" rows="2" maxlength="300" placeholder="Allergies, no wasabi, extra ginger"></textarea>
+            </div>
+
+            <button class="btn btn-primary order-submit" type="submit">Place pickup order</button>
+            <p class="order-pay-note">No payment now. Pay at the restaurant.</p>
+          </form>
+        </div>
+      </section>
+
+      <section class="ticket ticket-dinner order-ticket order-done" id="order-done" aria-labelledby="done-heading" tabindex="-1" hidden>
+        <div class="ticket-main">
+          <p class="done-stamp" aria-hidden="true"><svg class="icon"><use href="#i-check"/></svg></p>
+          <h2 class="ticket-title display" id="done-heading">Order placed</h2>
+          <p class="done-lede" id="done-lede"></p>
+          <p class="done-demo" id="done-demo">
+            <strong>Preview only: this order was not sent.</strong>
+            To order now, call <a href="tel:+14079883491">(407) 988-3491</a>.
+          </p>
+          <dl class="done-facts">
+            <div><dt>Order</dt><dd id="done-number"></dd></div>
+            <div><dt>Pickup</dt><dd id="done-time"></dd></div>
+            <div><dt>Where</dt><dd>6275 Westwood Blvd, Orlando, FL 32821</dd></div>
+            <div><dt>Payment</dt><dd>At the restaurant</dd></div>
+            <div id="done-notes-row" hidden><dt>Notes</dt><dd id="done-notes"></dd></div>
+          </dl>
+        </div>
+
+        <div class="ticket-tear" aria-hidden="true"></div>
+
+        <div class="ticket-stub">
+          <h3 class="stub-title">What you ordered</h3>
+          <ul class="done-lines" id="done-lines"></ul>
+          <dl class="kid-prices order-totals">
+            <div class="order-total"><dt>Total</dt><dd id="done-total"></dd></div>
+          </dl>
+          <div class="done-actions">
+            <a class="btn btn-primary" href="https://www.google.com/maps/dir/?api=1&amp;destination=6275+Westwood+Blvd%2C+Orlando%2C+FL+32821" target="_blank" rel="noopener">
+              <svg class="icon" aria-hidden="true"><use href="#i-pin"/></svg>
+              Get directions
+            </a>
+            <button class="btn btn-ghost" type="button" id="new-order">Start a new order</button>
+          </div>
+        </div>
+      </section>
+
+    </aside>
+  </div>
+
+  <p class="visually-hidden" id="order-live" role="status" aria-live="polite"></p>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap footer-grid">
+    <div class="footer-brand">
+      <a class="footer-logo" href="index.html" aria-label="Amazing Sushi AYCE, home">
+        <img src="assets/img/logo.png" width="210" height="70" loading="lazy" alt="Amazing Sushi AYCE">
+      </a>
+      <p>Come for the sushi. Stay for the experience.</p>
+      <ul class="social">
+        <li>
+          <a href="https://www.facebook.com/amazingsushi.orlando/" target="_blank" rel="noopener" aria-label="Amazing Sushi AYCE on Facebook (opens in a new tab)">
+            <svg class="icon" aria-hidden="true"><use href="#i-facebook"/></svg>
+          </a>
+        </li>
+        <li>
+          <a href="https://www.instagram.com/amazingsushi.orlando/" target="_blank" rel="noopener" aria-label="Amazing Sushi AYCE on Instagram (opens in a new tab)">
+            <svg class="icon" aria-hidden="true"><use href="#i-instagram"/></svg>
+          </a>
+        </li>
+      </ul>
+    </div>
+
+    <div class="footer-col" id="visit">
+      <h2 class="footer-title">Visit</h2>
+      <address>6275 Westwood Blvd<br>Orlando, FL 32821</address>
+      <a href="tel:+14079883491">(407) 988-3491</a>
+      <a href="tel:+14079883461">(407) 988-3461</a>
+    </div>
+
+    <div class="footer-col">
+      <h2 class="footer-title">Hours</h2>
+      <p>Sun – Thu<br>12:00 PM – 10:00 PM</p>
+      <p>Fri – Sat<br>12:00 PM – 11:00 PM</p>
+    </div>
+
+    <div class="footer-col footer-map">
+      <h2 class="footer-title">Map</h2>
+      <iframe class="footer-map-frame" title="Map of Amazing Sushi AYCE, 6275 Westwood Blvd, Orlando"
+        src="https://maps.google.com/maps?q=6275%20Westwood%20Blvd%2C%20Orlando%2C%20FL%2032821&amp;output=embed" width="256" height="144" loading="lazy"
+        referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe>
+      <a class="footer-directions" href="https://www.google.com/maps/dir/?api=1&amp;destination=6275+Westwood+Blvd%2C+Orlando%2C+FL+32821" target="_blank" rel="noopener">Get directions <span aria-hidden="true">↗</span></a>
+    </div>
+  </div>
+  <div class="wrap footer-bottom">
+    <p>© <span id="year">2026</span> Amazing Sushi AYCE. All rights reserved.</p>
+  </div>
+</footer>
+
+<!-- Phones and tablets: jumps to the order ticket. Hidden until something is in the order. -->
+<div class="order-bar-wrap is-hidden" id="order-bar-wrap">
+  <a class="order-bar" id="order-bar" href="#order">
+    <span class="order-bar-count" id="bar-count" aria-hidden="true">0</span>
+    <span class="order-bar-label">View order</span>
+    <span class="order-bar-total" id="bar-total" aria-hidden="true">$0.00</span>
+  </a>
+</div>
+
+</body>
+</html>

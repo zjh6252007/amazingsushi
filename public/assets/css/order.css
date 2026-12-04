@@ -1,0 +1,526 @@
+/* Amazing Sushi AYCE: takeout page (order.html).
+   Builds on styles.css. The menu is a plain list on the smoked graphite page;
+   the order itself is a dark tear-off ticket, like the dinner ticket on the dine-in page. */
+
+[hidden] { display: none !important; }
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* ---------- Preview strip (shown while order.js is in demo mode) ---------- */
+
+.demo-strip { background: var(--nori); color: var(--shari); }
+.demo-strip p {
+  padding-block: .55rem;
+  font-family: var(--font-mono);
+  font-size: .8125rem;
+  line-height: 1.5;
+  text-align: center;
+  text-wrap: balance;
+}
+.demo-strip strong {
+  margin-right: .6rem;
+  font-weight: 500;
+  letter-spacing: .12em;
+  text-transform: uppercase;
+  color: var(--tamago);
+}
+
+/* ---------- Layout ---------- */
+
+.order-page { padding-block: clamp(1.5rem, 3.5vw, 3rem) clamp(3rem, 7vw, 6rem); }
+
+.order-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(20rem, 25.5rem);
+  gap: clamp(1.5rem, 4vw, 3.5rem);
+  align-items: start;
+}
+.order-main { min-width: 0; }
+
+/* ---------- Page head ---------- */
+
+.order-head {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 1.5rem;
+  align-items: center;
+}
+.order-head-copy {
+  display: grid;
+  justify-items: start;
+  gap: 1.1rem;
+  min-width: 0;
+}
+.order-head h1 { display: grid; gap: .8rem; }
+.order-title { font-size: clamp(3rem, 6.4vw, 5rem); }
+
+.order-meta {
+  display: grid;
+  gap: .4rem;
+  color: var(--ink-soft);
+}
+.order-meta li {
+  display: flex;
+  align-items: flex-start;
+  gap: .6rem;
+}
+.order-meta .icon { margin-top: .2em; color: var(--shari); }
+.order-meta a { text-underline-offset: .2em; }
+.order-meta a:hover { color: var(--coral); }
+
+.order-plates {
+  position: relative;
+  width: 14.5rem;
+  aspect-ratio: 29 / 21;
+}
+.order-plates .plate { border-width: .4rem; }
+.order-plates .plate-1 { width: 62%; top: 0; right: 0; }
+.order-plates .plate-2 { width: 47%; left: 0; bottom: 0; }
+.order-plates .plate-3 { width: 30%; left: 12%; top: 0; }
+
+/* ---------- Section links ---------- */
+
+.cat-nav {
+  position: sticky;
+  top: var(--header-h);
+  z-index: 30;
+  margin-top: clamp(1.5rem, 3vw, 2.25rem);
+  background: var(--smoke);
+  border-bottom: 2px solid var(--rim);
+}
+.cat-nav ul {
+  position: relative;
+  display: flex;
+  gap: .15rem;
+  padding-block: .6rem;
+  overflow-x: auto;
+  scrollbar-width: none;
+  -webkit-overflow-scrolling: touch;
+}
+.cat-nav ul::-webkit-scrollbar { display: none; }
+.cat-nav a {
+  display: block;
+  padding: .45rem .7rem;
+  border-radius: 999px;
+  font-size: .975rem;
+  font-weight: 600;
+  white-space: nowrap;
+  text-decoration: none;
+  transition: background-color .15s ease, color .15s ease;
+}
+.cat-nav a:hover { background: var(--gari); }
+.cat-nav a[aria-current="true"] { background: var(--shari); color: var(--nori); }
+.cat-nav a:focus-visible { outline-offset: -3px; border-radius: 999px; }
+
+/* ---------- Menu ---------- */
+
+.menu-section {
+  padding-top: clamp(2rem, 4vw, 2.75rem);
+  /* --cat-nav-h is the height of the sticky links above, measured by order.js */
+  scroll-margin-top: calc(var(--cat-nav-h, 4rem) - .25rem);
+}
+.menu-section-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: .25rem 1rem;
+  margin-bottom: .85rem;
+}
+.menu-section .menu-title {
+  font-size: clamp(1.9rem, 3.6vw, 2.5rem);
+  text-transform: uppercase;
+  letter-spacing: 0;
+}
+.menu-note {
+  font-family: var(--font-mono);
+  font-size: .8125rem;
+  color: var(--ink-soft);
+}
+
+.dishes { border-top: 2px solid var(--rim); }
+.dish {
+  display: grid;
+  grid-template-columns: clamp(4.5rem, 6.5vw, 5.6rem) minmax(0, 1fr) auto 7.5rem;
+  grid-template-areas: "photo text price action";
+  align-items: center;
+  gap: .25rem 1.25rem;
+  padding-block: .85rem;
+  border-bottom: 1px solid var(--line);
+}
+.dish.is-sold-out .dish-text,
+.dish.is-sold-out .dish-price { opacity: .55; }
+.dish-soldout {
+  display: grid;
+  place-items: center;
+  min-height: 2.75rem;
+  font-family: var(--font-mono);
+  font-size: .78rem;
+  font-weight: 500;
+  letter-spacing: .08em;
+  text-transform: uppercase;
+  color: var(--ink-soft);
+  white-space: nowrap;
+}
+.dish-text { grid-area: text; min-width: 0; }
+.dish-name {
+  font-family: var(--font-body);
+  font-size: 1.0938rem;
+  font-weight: 700;
+  line-height: 1.3;
+}
+.dish-tag {
+  display: inline-block;
+  margin-left: .45rem;
+  padding: .12rem .55rem;
+  border-radius: 999px;
+  background: var(--tamago);
+  color: var(--nori);
+  font-family: var(--font-mono);
+  font-size: .6875rem;
+  font-weight: 500;
+  letter-spacing: .08em;
+  text-transform: uppercase;
+  vertical-align: .14em;
+  white-space: nowrap;
+}
+.dish-desc { margin-top: .1rem; font-size: .95rem; line-height: 1.45; color: var(--ink-soft); }
+.dish-price {
+  grid-area: price;
+  font-family: var(--font-display);
+  font-stretch: 75%;
+  font-weight: 700;
+  font-size: 1.5rem;
+  line-height: 1;
+  font-variant-numeric: tabular-nums;
+}
+.dish-action {
+  grid-area: action;
+  display: flex;
+  justify-content: flex-end;
+}
+
+.menu-footnotes {
+  display: grid;
+  gap: .5rem;
+  margin-top: 2rem;
+  max-width: 40rem;
+  font-size: .9rem;
+  color: var(--ink-soft);
+}
+.menu-fallback {
+  margin-top: 2rem;
+  padding: 1.25rem 1.5rem;
+  border: 2px solid var(--rim);
+  border-radius: 1.1rem;
+  background: var(--panel);
+  font-weight: 600;
+}
+
+/* ---------- Quantity control ---------- */
+
+.stepper {
+  display: inline-flex;
+  align-items: center;
+  border: 2px solid var(--rim);
+  border-radius: 999px;
+  background: var(--panel);
+  color: var(--shari);
+  transition: background-color .18s ease, color .18s ease;
+}
+.stepper button {
+  display: grid;
+  place-items: center;
+  width: 2.75rem;
+  height: 2.75rem;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+  cursor: pointer;
+  transition: background-color .15s ease;
+}
+.stepper button:hover { background: var(--gari); }
+.stepper button:disabled { opacity: .35; cursor: not-allowed; }
+.stepper .icon { width: 1.1rem; height: 1.1rem; stroke-width: 2.4; }
+.stepper-count {
+  min-width: 1.5rem;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  text-align: center;
+}
+.stepper:not(.has-qty) .stepper-minus,
+.stepper:not(.has-qty) .stepper-count { display: none; }
+.stepper.has-qty { background: var(--shari); color: var(--nori); }
+.stepper.has-qty button:hover { background: rgb(110 110 110 / .2); }
+.stepper.has-qty :focus-visible { outline-color: var(--coral); }
+
+/* ---------- Order ticket ---------- */
+
+.order-side {
+  position: sticky;
+  top: calc(var(--header-h) + 1.25rem);
+  max-height: calc(100vh - var(--header-h) - 2.5rem);
+  overflow: hidden auto;
+  border-radius: var(--radius);
+  scrollbar-width: thin;
+  scrollbar-color: var(--ink-soft) transparent;
+}
+
+.order-ticket { --tk-pad: clamp(1.25rem, 2.2vw, 1.75rem); }
+.order-ticket :focus-visible { outline-color: var(--tamago); }
+.order-ticket:focus { outline: none; }
+.order-ticket .ticket-title { font-size: 2.25rem; }
+.order-ticket .ticket-tear::before,
+.order-ticket .ticket-tear::after { background: var(--smoke); }
+.order-ticket .ticket-main { gap: .9rem; }
+.order-ticket .ticket-stub { flex: none; gap: 1.1rem; }
+
+.order-empty { color: var(--tk-soft); }
+
+.order-lines { display: grid; }
+.order-line {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: .5rem 1rem;
+  padding-block: .85rem;
+  border-top: 1px solid var(--tk-line);
+}
+.order-line:first-child { border-top: 0; padding-top: .25rem; }
+.order-line-name { font-weight: 600; line-height: 1.3; }
+.order-line-total {
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  text-align: right;
+}
+.order-line-each {
+  font-size: .875rem;
+  font-variant-numeric: tabular-nums;
+  color: var(--tk-soft);
+  text-align: right;
+}
+.order-line .stepper {
+  justify-self: start;
+  border-color: rgb(255 252 248 / .45);
+  background: transparent;
+  color: inherit;
+}
+.order-line .stepper.has-qty { background: var(--panel); color: var(--shari); }
+.order-line .stepper button { width: 2.5rem; height: 2.5rem; }
+.order-line .stepper.has-qty :focus-visible { outline-color: var(--tamago); }
+
+.order-totals { padding-top: .35rem; border-top: 2px solid var(--tk-fg); }
+.order-totals dt { font-weight: 500; }
+.order-totals dd { font-size: 1.3rem; }
+.order-totals .order-total dt { font-weight: 700; }
+.order-totals .order-total dd { font-size: 2.5rem; color: var(--tk-accent); }
+
+/* Pickup details */
+
+.order-form { display: grid; gap: 1rem; }
+.field { display: grid; gap: .35rem; min-width: 0; }
+.field label {
+  font-family: var(--font-mono);
+  font-size: .78rem;
+  font-weight: 500;
+  letter-spacing: .1em;
+  text-transform: uppercase;
+  color: var(--tk-soft);
+}
+.field .optional { letter-spacing: .02em; text-transform: none; }
+.field input,
+.field select,
+.field textarea {
+  width: 100%;
+  min-height: 3rem;
+  padding: .65rem .9rem;
+  border: 2px solid transparent;
+  border-radius: .8rem;
+  background: var(--panel);
+  border-color: var(--rim);
+  color: var(--shari);
+  font: inherit;
+  font-size: 1rem;
+  line-height: 1.4;
+}
+.field textarea { resize: vertical; }
+.field ::placeholder { color: var(--ink-soft); opacity: 1; }
+.field input:focus-visible,
+.field select:focus-visible,
+.field textarea:focus-visible { outline-offset: 2px; border-radius: .8rem; }
+.field-hint { font-size: .875rem; color: var(--tk-soft); }
+.field-error { font-size: .9rem; font-weight: 600; color: #FFB3A7; }
+.field [aria-invalid="true"] { border-color: #FF8A7A; }
+
+.order-submit { width: 100%; margin-top: .25rem; }
+.order-pay-note { font-size: .9rem; text-align: center; color: var(--tk-soft); }
+.order-closed {
+  padding: .8rem 1rem;
+  border: 1px solid var(--tk-line);
+  border-radius: .8rem;
+  font-weight: 600;
+}
+.order-closed a { color: var(--tamago); }
+
+/* Confirmation */
+
+.done-stamp {
+  display: grid;
+  place-items: center;
+  width: 3.75rem;
+  height: 3.75rem;
+  border-radius: 50%;
+  background: var(--tamago);
+  color: var(--nori);
+  transform: rotate(-8deg);
+}
+.done-stamp .icon { width: 1.9rem; height: 1.9rem; stroke-width: 2.6; }
+.done-lede { font-size: 1.125rem; font-weight: 600; }
+.done-demo {
+  padding: .8rem 1rem;
+  border-radius: .8rem;
+  background: var(--tamago);
+  color: var(--nori);
+  font-size: .95rem;
+  line-height: 1.45;
+}
+.done-demo strong { display: block; }
+.done-demo a { font-weight: 700; white-space: nowrap; }
+
+.done-facts { display: grid; }
+.done-facts div {
+  display: grid;
+  grid-template-columns: 5.5rem minmax(0, 1fr);
+  gap: .75rem;
+  padding-block: .6rem;
+  border-top: 1px solid var(--tk-line);
+}
+.done-facts dt {
+  padding-top: .2rem;
+  font-family: var(--font-mono);
+  font-size: .78rem;
+  font-weight: 500;
+  letter-spacing: .1em;
+  text-transform: uppercase;
+  color: var(--tk-soft);
+}
+.done-facts dd { font-weight: 600; overflow-wrap: anywhere; }
+
+.done-lines { display: grid; gap: .45rem; }
+.done-lines li {
+  display: grid;
+  grid-template-columns: 2.25rem minmax(0, 1fr) auto;
+  gap: .5rem;
+  font-variant-numeric: tabular-nums;
+}
+.done-lines .qty { color: var(--tk-soft); }
+.done-actions { display: grid; gap: .6rem; }
+.ticket-dinner .btn-ghost { border-color: rgb(255 252 248 / .7); color: var(--shari); }
+.ticket-dinner .btn-ghost:hover { background: var(--smoke); color: var(--shari); }
+
+/* ---------- Phone bar: jump to the order ---------- */
+
+.order-bar-wrap { display: none; }
+
+/* Beside the order ticket there is no room for one row of links and no easy way
+   to swipe with a mouse, so the links wrap onto a second row. */
+@media (min-width: 961px) {
+  .cat-nav ul {
+    flex-wrap: wrap;
+    row-gap: .2rem;
+    overflow: visible;
+  }
+}
+
+@media (max-width: 1180px) {
+  .order-head { grid-template-columns: minmax(0, 1fr); }
+  .order-plates { display: none; }
+}
+
+@media (max-width: 960px) {
+  body { padding-bottom: calc(5rem + env(safe-area-inset-bottom, 0px)); }
+
+  .order-layout { grid-template-columns: minmax(0, 1fr); }
+  .order-side {
+    position: static;
+    max-height: none;
+    overflow: visible;
+  }
+
+  /* Let the section links run to the screen edges, so a cut-off link shows there is more to swipe */
+  .cat-nav { margin-inline: calc(-1 * var(--gutter)); }
+  .cat-nav ul {
+    padding-inline: var(--gutter);
+    scroll-padding-inline: var(--gutter);
+  }
+
+  .order-bar-wrap {
+    position: fixed;
+    inset: auto 0 0 0;
+    z-index: 40;
+    display: block;
+    padding: .6rem max(.75rem, env(safe-area-inset-right, 0px)) calc(.6rem + env(safe-area-inset-bottom, 0px)) max(.75rem, env(safe-area-inset-left, 0px));
+    background: rgb(33 34 37 / .96);
+    -webkit-backdrop-filter: blur(14px);
+    backdrop-filter: blur(14px);
+    border-top: 1px solid var(--line);
+    transition: transform .28s ease;
+  }
+  .order-bar-wrap.is-hidden { transform: translateY(110%); }
+  .order-bar {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr) auto;
+    align-items: center;
+    gap: .75rem;
+    min-height: 3.5rem;
+    padding: .5rem 1.35rem .5rem .6rem;
+    border-radius: 999px;
+    background: var(--maguro);
+    color: #fff;
+    font-weight: 700;
+    text-decoration: none;
+  }
+  .order-bar:focus-visible { border-radius: 999px; }
+  .order-bar-count {
+    display: grid;
+    place-items: center;
+    min-width: 2.4rem;
+    height: 2.4rem;
+    padding-inline: .5rem;
+    border-radius: 999px;
+    background: var(--panel);
+    color: var(--coral);
+    font-variant-numeric: tabular-nums;
+  }
+  .order-bar-total { font-variant-numeric: tabular-nums; }
+}
+
+@media (max-width: 560px) {
+  .dish, .dish.has-desc {
+    grid-template-columns: clamp(3.75rem, 17vw, 4.75rem) minmax(0, 1fr) auto;
+    grid-template-areas:
+      "photo text text"
+      "photo price action";
+    gap: .3rem .7rem;
+  }
+  .dish-action { min-width: 44px; }
+  .dish-price { font-size: 1.35rem; }
+}
+
+/* Fixed media dimensions avoid layout jumps as the long menu lazy loads. */
+.dish-thumb {
+  grid-area: photo; display: block; width: 100%; height: auto; aspect-ratio: 1;
+  object-fit: cover; border-radius: .72rem; background: var(--gari);
+  box-shadow: 0 0 0 1px rgba(30,49,43,.09);
+}

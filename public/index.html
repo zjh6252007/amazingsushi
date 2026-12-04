@@ -1,0 +1,461 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Amazing Sushi AYCE | All-You-Can-Eat Sushi in Orlando, FL</title>
+  <meta name="description" content="All-you-can-eat sushi, sashimi, specialty rolls and hibachi, freshly prepared to order. Lunch $24.95, dinner $36.95. 6275 Westwood Blvd, Orlando, FL 32821.">
+  <meta name="theme-color" content="#292A2D">
+  <link rel="canonical" href="https://amazing-sushi-orlando-demo.vercel.app/">
+  <link rel="icon" href="favicon.ico" sizes="any">
+  <link rel="apple-touch-icon" href="apple-touch-icon.png">
+  <link rel="manifest" href="site.webmanifest">
+
+  <meta property="og:type" content="restaurant">
+  <meta property="og:site_name" content="Amazing Sushi AYCE">
+  <meta property="og:title" content="Amazing Sushi AYCE | All-You-Can-Eat Sushi in Orlando">
+  <meta property="og:description" content="Sushi, sashimi, specialty rolls and hibachi, freshly prepared to order. Lunch $24.95, dinner $36.95.">
+  <meta property="og:url" content="https://amazing-sushi-orlando-demo.vercel.app/">
+  <meta property="og:image" content="https://amazing-sushi-orlando-demo.vercel.app/assets/img/dining-room/dinner-guests-share.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Illustrated view of guests dining beneath the globe lights at Amazing Sushi.">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="https://amazing-sushi-orlando-demo.vercel.app/assets/img/dining-room/dinner-guests-share.jpg">
+
+  <!-- One early request when autoplay is appropriate. The same element handles a real tap. -->
+  <script>
+    (() => {
+      if (!window.matchMedia || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+      const c = navigator.connection || {};
+      const conserve = matchMedia('(prefers-reduced-data: reduce)').matches || c.saveData || /(^|-)2g$/.test(c.effectiveType || '');
+      const size = matchMedia('(max-width: 600px)').matches ? 'small' : 'wide';
+      const v = document.createElement('video');
+      v.id = 'hero-video'; v.loop = true; v.tabIndex = -1;
+      v.defaultMuted = v.muted = true; v.playsInline = true;
+      v.setAttribute('muted', ''); v.setAttribute('playsinline', '');
+      v.setAttribute('webkit-playsinline', 'true'); v.setAttribute('x5-playsinline', 'true');
+      v.setAttribute('aria-hidden', 'true');
+      v.poster = 'assets/video/hero-' + size + '.webp';
+      v.dataset.file = 'assets/video/cover-' + size + '-v2.mp4';
+      v.preload = conserve ? 'none' : 'auto'; v.autoplay = !conserve;
+      document.addEventListener('sushi:mount-cover', e => e.target.replaceWith(v), {once:true});
+      if (!conserve) { v.src = v.dataset.file; v.load(); }
+    })();
+  </script>
+
+  <link rel="preload" href="assets/fonts/bricolage-grotesque-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/figtree-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="assets/css/styles.css?v=inline-cover-2"><link rel="stylesheet" href="assets/css/home-mobile.css">
+  <link rel="stylesheet" href="assets/reviews/reviews.css">
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Restaurant",
+    "name": "Amazing Sushi AYCE",
+    "url": "https://amazing-sushi-orlando-demo.vercel.app/",
+    "image": "https://amazing-sushi-orlando-demo.vercel.app/assets/img/dining-room/dinner-guests-share.jpg",
+    "telephone": "+1-407-988-3491",
+    "servesCuisine": ["Sushi", "Japanese"],
+    "priceRange": "$$",
+    "hasMenu": "https://amazing-sushi-orlando-demo.vercel.app/menu.html",
+    "address": {
+      "@type": "PostalAddress",
+      "streetAddress": "6275 Westwood Blvd",
+      "addressLocality": "Orlando",
+      "addressRegion": "FL",
+      "postalCode": "32821",
+      "addressCountry": "US"
+    },
+    "openingHoursSpecification": [
+      {
+        "@type": "OpeningHoursSpecification",
+        "dayOfWeek": ["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday"],
+        "opens": "12:00",
+        "closes": "22:00"
+      },
+      {
+        "@type": "OpeningHoursSpecification",
+        "dayOfWeek": ["Friday", "Saturday"],
+        "opens": "12:00",
+        "closes": "23:00"
+      }
+    ],
+    "sameAs": [
+      "https://www.facebook.com/amazingsushi.orlando/",
+      "https://www.instagram.com/amazingsushi.orlando/"
+    ],
+    "potentialAction": {
+      "@type": "OrderAction",
+      "target": "https://order.toasttab.com/online/new-sushi-kindom-6275-westwood-blvd"
+    }
+  }
+  </script>
+  <script src="assets/js/main.js?v=inline-cover-2" defer></script>
+  <script src="assets/reviews/config.js" defer></script>
+  <script src="assets/reviews/reviews.js" defer></script>
+</head>
+<body>
+
+<svg class="sprite" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false">
+  <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M7 17 17 7M8 7h9v9"/></symbol>
+  <symbol id="i-phone" viewBox="0 0 24 24"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z"/></symbol>
+  <symbol id="i-pin" viewBox="0 0 24 24"><path d="M12 21s7-6.1 7-11a7 7 0 1 0-14 0c0 4.900 7 11 7 11z"/><circle cx="12" cy="10" r="2.5"/></symbol>
+  <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></symbol>
+  <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.900 4.900l1.400 1.400M17.700 17.700l1.400 1.400M2 12h2M20 12h2M4.900 19.100l1.400-1.400M17.700 6.300l1.400-1.400"/></symbol>
+  <symbol id="i-moon" viewBox="0 0 24 24"><path d="M20 14.500A8 8 0 1 1 9.500 4 6.500 6.500 0 0 0 20 14.500z"/></symbol>
+  <symbol id="i-copy" viewBox="0 0 24 24"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V6a2 2 0 0 1 2-2h9"/></symbol>
+  <symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></symbol>
+  <symbol id="i-close" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></symbol>
+  <symbol id="i-prev" viewBox="0 0 24 24"><path d="m14.500 6-6 6 6 6"/></symbol>
+  <symbol id="i-next" viewBox="0 0 24 24"><path d="m9.500 6 6 6-6 6"/></symbol>
+  <symbol id="i-facebook" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M13.500 21v-7.500h2.600l.400-3h-3V8.600c0-.900.300-1.500 1.500-1.500h1.600V4.400c-.300 0-1.200-.100-2.300-.100-2.300 0-3.800 1.400-3.800 3.900v2.300H8v3h2.500V21h3z"/></symbol>
+  <symbol id="i-instagram" viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="4.500"/><circle cx="12" cy="12" r="3.600"/><circle cx="16.600" cy="7.400" r=".700" fill="currentColor" stroke="none"/></symbol>
+</svg>
+
+<a class="skip-link" href="#main">Skip to content</a>
+
+<!-- Notice bar: the text and dates are set at the top of assets/js/main.js -->
+<div class="notice" id="notice" role="status" hidden>
+  <p class="wrap notice-text" id="notice-text"></p>
+</div>
+
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="brand" href="#top" aria-label="Amazing Sushi AYCE, back to top">
+      <img src="assets/img/logo.png" width="210" height="70" alt="Amazing Sushi AYCE">
+    </a>
+
+    <nav class="nav" id="site-nav" aria-label="Main">
+      <a href="menu.html">Dine-in menu</a>
+      <a href="#gallery">Gallery</a>
+      <a href="#about">About</a>
+      <a href="#reviews">Reviews</a>
+      <a href="#visit">Visit</a>
+      <a class="nav-takeout" href="order.html">Order takeout</a>
+    </nav>
+
+    <div class="header-actions">
+      <a class="header-tel" href="tel:+14079883491">
+        <svg class="icon" aria-hidden="true"><use href="#i-phone"/></svg>
+        (407) 988-3491
+      </a>
+      <a class="btn btn-primary btn-sm" href="order.html">Order takeout</a>
+      <button class="menu-toggle" type="button" aria-controls="site-nav" aria-expanded="false" aria-label="Open menu">
+        <svg class="icon icon-open" aria-hidden="true"><use href="#i-menu"/></svg>
+        <svg class="icon icon-close" aria-hidden="true"><use href="#i-close"/></svg>
+      </button>
+    </div>
+  </div>
+</header>
+
+<main id="main">
+
+  <!-- Static, responsive cover remains visible until the first video frame. -->
+  <section class="hero dining-hero" aria-labelledby="hero-heading">
+    <div class="dining-scene">
+      <picture>
+        <source media="(max-width: 600px)" srcset="assets/video/hero-small.webp" width="960" height="620">
+        <img src="assets/video/hero-wide.webp" width="1600" height="800" fetchpriority="high"
+          alt="A bowl of salmon, tuna and white fish sashimi on ice at Amazing Sushi, with cold mist pouring over it">
+      </picture>
+      <script>document.currentScript.dispatchEvent(new Event('sushi:mount-cover', { bubbles:true }));</script>
+    </div>
+    <div class="wrap dining-hero-inner">
+      <div class="dining-intro">
+        <p class="dining-kicker">Welcome to</p>
+        <h1 id="hero-heading">Amazing <em>Sushi</em></h1>
+        <p class="dining-subtitle">All you can eat</p>
+        <p class="hero-hours">
+          <span class="hero-hours-label">Hours:</span>
+          <span class="hero-hours-range"><svg class="icon" aria-hidden="true"><use href="#i-clock"/></svg> <b>Sun–Thu</b> noon–10 PM</span>
+          <span class="hero-hours-range"><b>Fri–Sat</b> noon–11 PM</span>
+        </p>
+      </div>
+    </div>
+    <button type="button" class="cover-start" id="cover-start" aria-label="Play cover video" hidden>Tap to play</button>
+  </section>
+
+  <!-- Gallery -->
+  <section class="band band-nori" id="gallery" aria-labelledby="gallery-heading">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="eyebrow">Gallery</p>
+        <h2 class="display" id="gallery-heading">At the sushi bar.</h2>
+        <p>Illustrative photos. Plating may vary.</p>
+      </div>
+
+      <div class="gallery">
+        <figure class="shot shot-a">
+          <button type="button" class="shot-btn" aria-label="View larger: Assorted sushi platter">
+            <img src="assets/img/home-food-closeups/sushi-selection.webp" srcset="assets/img/home-food-closeups/sushi-selection-640.webp 640w, assets/img/home-food-closeups/sushi-selection.webp 1201w" sizes="(max-width: 700px) 92vw, min(55vw, 704px)" width="1201" height="800" loading="lazy" decoding="async" alt="Tuna, yellowtail, shrimp and seared scallop nigiri with salmon roe and cucumber maki on a dark platter">
+          </button>
+          <figcaption>Assorted sushi platter</figcaption>
+        </figure>
+        <figure class="shot shot-b">
+          <button type="button" class="shot-btn" aria-label="View larger: Salmon nigiri and maki platter">
+            <img src="assets/img/home-food-closeups/platter.webp" srcset="assets/img/home-food-closeups/platter-640.webp 640w, assets/img/home-food-closeups/platter.webp 1201w" sizes="(max-width: 700px) 46vw, min(38vw, 498px)" width="1201" height="800" loading="lazy" decoding="async" alt="Salmon nigiri and cut maki on a blue-grey ceramic platter">
+          </button>
+          <figcaption>Salmon nigiri and maki platter</figcaption>
+        </figure>
+        <figure class="shot shot-c">
+          <button type="button" class="shot-btn" aria-label="View larger: Assorted nigiri with shrimp and tamago">
+            <img src="assets/img/home-food-closeups/ebi-tamago.webp" srcset="assets/img/home-food-closeups/ebi-tamago-640.webp 640w, assets/img/home-food-closeups/ebi-tamago.webp 1201w" sizes="(max-width: 700px) 46vw, min(38vw, 498px)" width="1201" height="800" loading="lazy" decoding="async" alt="Shrimp, tamago and whitefish nigiri on a dark plate">
+          </button>
+          <figcaption>Assorted nigiri with shrimp and tamago</figcaption>
+        </figure>
+        <figure class="shot shot-d">
+          <button type="button" class="shot-btn" aria-label="View larger: Sashimi assortment">
+            <img src="assets/img/home-food-closeups/sashimi.webp" srcset="assets/img/home-food-closeups/sashimi-640.webp 640w, assets/img/home-food-closeups/sashimi.webp 1201w" sizes="(max-width: 700px) 46vw, min(31vw, 395px)" width="1201" height="800" loading="lazy" decoding="async" alt="Salmon, tuna and whitefish sashimi with shredded daikon and shiso">
+          </button>
+          <figcaption>Sashimi assortment</figcaption>
+        </figure>
+        <figure class="shot shot-e">
+          <button type="button" class="shot-btn" aria-label="View larger: Tuna maki with cucumber garnish">
+            <img src="assets/img/home-food-closeups/tuna-maki.webp" srcset="assets/img/home-food-closeups/tuna-maki-640.webp 640w, assets/img/home-food-closeups/tuna-maki.webp 1201w" sizes="(max-width: 700px) 46vw, min(31vw, 395px)" width="1201" height="800" loading="lazy" decoding="async" alt="Nori-wrapped tuna maki with thin slices of cucumber">
+          </button>
+          <figcaption>Tuna maki with cucumber garnish</figcaption>
+        </figure>
+        <figure class="shot shot-f">
+          <button type="button" class="shot-btn" aria-label="View larger: Avocado-topped rolls with roe">
+            <img src="assets/img/home-food-closeups/avocado-roll.webp" srcset="assets/img/home-food-closeups/avocado-roll-640.webp 640w, assets/img/home-food-closeups/avocado-roll.webp 1201w" sizes="(max-width: 700px) 92vw, min(31vw, 395px)" width="1201" height="800" loading="lazy" decoding="async" alt="Avocado-topped rolls with shrimp, cucumber and orange roe">
+          </button>
+          <figcaption>Avocado-topped rolls with roe</figcaption>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <!-- About -->
+  <section class="band" id="about" aria-labelledby="about-heading">
+    <div class="wrap about-grid">
+      <div class="about-media">
+        <img class="about-photo" src="assets/img/home-food-closeups/handmade.webp" srcset="assets/img/home-food-closeups/handmade-640.webp 640w, assets/img/home-food-closeups/handmade.webp 1000w" sizes="(max-width: 860px) 88vw, 480px" width="1000" height="800" loading="lazy" decoding="async" alt="Gloved fingertips placing yellowtail nigiri on a ceramic plate">
+        <div class="plate about-plate">
+          <img src="assets/img/home-food-closeups/salmon-pair.webp" srcset="assets/img/home-food-closeups/salmon-pair-320.webp 320w, assets/img/home-food-closeups/salmon-pair.webp 640w" sizes="(max-width: 860px) 38vw, 235px" width="640" height="640" loading="lazy" decoding="async" alt="Fresh salmon nigiri on speckled stoneware">
+        </div>
+      </div>
+      <div class="about-copy">
+        <p class="eyebrow">About us</p>
+        <h2 class="display" id="about-heading">Fresh flavors and endless variety.</h2>
+        <p>
+          Welcome to Amazing Sushi AYCE in Orlando, FL, where fresh flavors and endless variety come together. Enjoy our all-you-can-eat experience featuring handcrafted sushi, sashimi, specialty rolls, appetizers, and more, all freshly prepared to order for an unforgettable dining experience.
+        </p>
+        <section class="about-pricing" id="prices" aria-labelledby="pricing-title">
+          <h3 id="pricing-title">Dine-in prices</h3>
+          <div class="price-options">
+            <a class="meal-price" href="menu.html#lunch">
+              <span class="meal-name">Lunch <span aria-hidden="true">→</span></span>
+              <strong>$24.95</strong>
+              <span class="meal-detail">100+ items · Weekdays until 3:30 PM, except holidays</span>
+            </a>
+            <a class="meal-price" href="menu.html#dinner">
+              <span class="meal-name">Dinner <span aria-hidden="true">→</span></span>
+              <strong>$36.95</strong>
+              <span class="meal-detail">200+ items · Weekdays from 3:30 PM, all day weekends &amp; holidays</span>
+            </a>
+          </div>
+          <p class="price-note">Prices per adult. Kids under 5 eat free. Open seven days a week.</p>
+        </section>
+      </div>
+    </div>
+  </section>
+
+  <!-- Mid-page dinner panorama; companion dishes remain visible on phones. -->
+  <section class="sushi-banner" id="sushi-banner" aria-labelledby="sushi-banner-heading">
+    <div class="wrap">
+      <p class="eyebrow">From the sushi bar</p>
+      <h2 class="display" id="sushi-banner-heading"><span class="wide-title">Endless sushi, made fresh.</span><span class="mobile-title">From the sushi bar</span></h2>
+      <div class="sushi-strip supper-scene">
+        <figure>
+          <img src="assets/img/graphite-hero/nigiri-flight.webp" srcset="assets/img/graphite-hero/nigiri-flight-256.webp 256w, assets/img/graphite-hero/nigiri-flight.webp 512w" sizes="(max-width: 600px) 46vw, (max-width: 1320px) 26vw, 320px" width="512" height="512" alt="Shrimp, tamago and yellowtail nigiri on a blue-grey ceramic platter" loading="lazy" decoding="async">
+          <figcaption>Nigiri</figcaption>
+        </figure>
+        <figure class="dinner-panorama">
+          <img src="assets/img/dining-room/sushi-boat-at-dinner-1024.webp"
+            srcset="assets/img/dining-room/sushi-boat-at-dinner-640.webp 640w, assets/img/dining-room/sushi-boat-at-dinner-1024.webp 1024w, assets/img/dining-room/sushi-boat-at-dinner-1600.webp 1600w, assets/img/dining-room/sushi-boat-at-dinner-1881.webp 1881w"
+            sizes="(min-width: 1320px) 1216px, 100vw" width="1881" height="836"
+            alt="A wooden boat of salmon nigiri, tuna sashimi and maki on the right, with diners softly out of focus on the left."
+            loading="lazy" decoding="async">
+          <figcaption>Sushi boat</figcaption>
+        </figure>
+        <figure>
+          <img src="assets/img/graphite-hero/roll-assortment.webp" srcset="assets/img/graphite-hero/roll-assortment-320.webp 320w, assets/img/graphite-hero/roll-assortment.webp 640w" sizes="(max-width: 600px) 46vw, (max-width: 1320px) 26vw, 320px" width="640" height="640" alt="A tasting platter of avocado shrimp roll, tuna maki and tobiko-coated roll" loading="lazy" decoding="async">
+          <figcaption>Specialty rolls</figcaption>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <!-- Drinks: six picks from the bar menus. The pictures (assets/img/drinks) are cut from
+       the printed drink menus. The first three are from the holiday cocktail menu:
+       when that menu ends, delete those three <li> blocks. -->
+  <section class="band band-flush" id="drinks" aria-labelledby="drinks-heading">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="eyebrow">From the bar</p>
+        <h2 class="display" id="drinks-heading">Sake, cocktails and more.</h2>
+        <p class="section-sub">A few picks from our drink menus. Ask your server for the full list: sake, cocktails, wine, beer, soju and Japanese sodas.</p>
+      </div>
+      <ul class="pours">
+        <li class="pour">
+          <img src="assets/img/drinks/cranberry-mint-coupe.webp" width="400" height="500" loading="lazy" decoding="async" alt="Red cranberry cocktail in a coupe glass, with mint leaves and a cranberry on a gold pick">
+          <p class="pour-kind">Holiday cocktail</p>
+          <h3 class="pour-name">Cranberry Mint Coupe</h3>
+          <p class="pour-note">Vodka, cranberry, lime and mint.</p>        </li>
+        <li class="pour">
+          <img src="assets/img/drinks/jack-frost-martini.webp" width="400" height="500" loading="lazy" decoding="async" alt="Bright blue cocktail over ice in a cut-glass tumbler with a frosted rim">
+          <p class="pour-kind">Holiday cocktail</p>
+          <h3 class="pour-name">Jack Frost Martini</h3>
+          <p class="pour-note">Blue curaçao, coconut cream and rum.</p>        </li>
+        <li class="pour">
+          <img src="assets/img/drinks/peppermint-bark-coupe.webp" width="400" height="500" loading="lazy" decoding="async" alt="Creamy white cocktail in a coupe glass with a red sugar rim and a candy cane">
+          <p class="pour-kind">Holiday cocktail</p>
+          <h3 class="pour-name">Peppermint Bark Coupe</h3>
+          <p class="pour-note">White chocolate liqueur, peppermint vodka and cream.</p>        </li>
+        <li class="pour">
+          <img src="assets/img/drinks/sake-baby.webp" width="400" height="500" loading="lazy" decoding="async" alt="White bottle of Sake Baby! Heaven Sake">
+          <p class="pour-kind">Sake · 300 ml</p>
+          <h3 class="pour-name">Sake Baby! Heaven Sake</h3>
+          <p class="pour-note">Light, smooth and refreshing.</p>        </li>
+        <li class="pour">
+          <img src="assets/img/drinks/tyku-junmai.webp" width="400" height="500" loading="lazy" decoding="async" alt="Tall white bottle of TYKU Junmai sake">
+          <p class="pour-kind">Sake · 720 ml</p>
+          <h3 class="pour-name">TYKU Junmai Sake</h3>
+          <p class="pour-note">Clean, smooth and well balanced.</p>        </li>
+        <li class="pour">
+          <img src="assets/img/drinks/pure-dawn.webp" width="400" height="500" loading="lazy" decoding="async" alt="Blue bottle of Pure Dawn Junmai Ginjo sake">
+          <p class="pour-kind">Sake · 300 ml</p>
+          <h3 class="pour-name">Pure Dawn Junmai Ginjo</h3>
+          <p class="pour-note">Smooth and elegant.</p>        </li>
+      </ul>
+      <p class="pours-note">Holiday cocktails are seasonal. Alcohol is served to guests 21 and over.</p>
+    </div>
+  </section>
+
+  <!-- Review highlights; samples are explicitly labeled until live reviews are configured. -->
+  <section class="band band-flush" id="reviews" aria-labelledby="reviews-heading">
+    <div class="wrap rv-panel" id="rv-panel" data-mode="demo">
+      <header class="rv-head">
+        <div>
+          <p class="eyebrow" id="rv-source">Google reviews preview</p>
+          <h2 class="display" id="reviews-heading">Guest reviews.</h2>
+          <p class="rv-description" id="rv-description">4- and 5-star highlights · Demo comments, not reviews from Google.</p>
+        </div>
+        <div class="rv-actions">
+          <a id="rv-maps" href="https://www.google.com/maps/search/?api=1&amp;query=Amazing+Sushi+AYCE&amp;query_place_id=ChIJ75b3IAB_54gRvrXW0RRAnH4" target="_blank" rel="noopener noreferrer">View on Google Maps</a>
+        </div>
+      </header>
+      <div class="rv-window" id="rv-window" tabindex="0" role="region" aria-label="Scroll through selected 4- and 5-star reviews">
+        <div class="rv-track" id="rv-track">
+          <div class="rv-cards" id="rv-cards">
+            <figure class="rv-card" data-rating="5">
+              <figcaption><span class="rv-initials" aria-hidden="true">ML</span>Mia L.<span class="rv-stars" role="img" aria-label="Sample rating: 5 out of 5 stars">★★★★★</span></figcaption>
+              <blockquote><p>The sushi boat was made for sharing. The little tuna rolls were the first thing our table finished.</p></blockquote>
+            </figure>
+            <figure class="rv-card" data-rating="5">
+              <figcaption><span class="rv-initials" aria-hidden="true">TR</span>Theo R.<span class="rv-stars" role="img" aria-label="Sample rating: 5 out of 5 stars">★★★★★</span></figcaption>
+              <blockquote><p>We finished the crispy gyoza while we picked out our next round of rolls.</p></blockquote>
+            </figure>
+            <figure class="rv-card" data-rating="4">
+              <figcaption><span class="rv-initials" aria-hidden="true">AK</span>Avery K.<span class="rv-stars" role="img" aria-label="Sample rating: 4 out of 5 stars">★★★★☆</span></figcaption>
+              <blockquote><p>The miso soup and a salmon avocado roll made a great lunch.</p></blockquote>
+            </figure>
+            <figure class="rv-card" data-rating="5">
+              <figcaption><span class="rv-initials" aria-hidden="true">SJ</span>Sam J.<span class="rv-stars" role="img" aria-label="Sample rating: 5 out of 5 stars">★★★★★</span></figcaption>
+              <blockquote><p>The warm tempura banana with a spoonful of ice cream was my favorite bite.</p></blockquote>
+            </figure>
+          </div>
+        </div>
+      </div>
+      <div id="rv-credits" class="rv-credits" hidden></div>
+    </div>
+  </section>
+
+
+</main>
+
+<footer class="site-footer">
+  <div class="wrap footer-grid">
+    <div class="footer-brand">
+      <a class="footer-logo" href="#top" aria-label="Amazing Sushi AYCE, back to top">
+        <img src="assets/img/logo.png" width="210" height="70" loading="lazy" alt="Amazing Sushi AYCE">
+      </a>
+      <p>Come for the sushi. Stay for the experience.</p>
+      <ul class="social">
+        <li>
+          <a href="https://www.facebook.com/amazingsushi.orlando/" target="_blank" rel="noopener" aria-label="Amazing Sushi AYCE on Facebook (opens in a new tab)">
+            <svg class="icon" aria-hidden="true"><use href="#i-facebook"/></svg>
+          </a>
+        </li>
+        <li>
+          <a href="https://www.instagram.com/amazingsushi.orlando/" target="_blank" rel="noopener" aria-label="Amazing Sushi AYCE on Instagram (opens in a new tab)">
+            <svg class="icon" aria-hidden="true"><use href="#i-instagram"/></svg>
+          </a>
+        </li>
+      </ul>
+    </div>
+
+    <div class="footer-col" id="visit">
+      <h2 class="footer-title">Visit</h2>
+      <address>6275 Westwood Blvd<br>Orlando, FL 32821</address>
+      <a href="tel:+14079883491">(407) 988-3491</a>
+      <a href="tel:+14079883461">(407) 988-3461</a>
+    </div>
+
+    <div class="footer-col">
+      <h2 class="footer-title">Hours</h2>
+      <p class="status" id="open-status">
+        <span class="status-dot" aria-hidden="true"></span>
+        <span class="status-text">Open daily from 12:00 PM</span>
+      </p>
+      <p>Sun – Thu<br>12:00 PM – 10:00 PM</p>
+      <p>Fri – Sat<br>12:00 PM – 11:00 PM</p>
+    </div>
+
+    <div class="footer-col footer-map">
+      <h2 class="footer-title">Map</h2>
+      <iframe class="footer-map-frame" title="Map of Amazing Sushi AYCE, 6275 Westwood Blvd, Orlando"
+        src="https://maps.google.com/maps?q=6275%20Westwood%20Blvd%2C%20Orlando%2C%20FL%2032821&amp;output=embed" width="256" height="144" loading="lazy"
+        referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe>
+      <a class="footer-directions" href="https://www.google.com/maps/dir/?api=1&amp;destination=6275+Westwood+Blvd%2C+Orlando%2C+FL+32821" target="_blank" rel="noopener">Get directions <span aria-hidden="true">↗</span></a>
+    </div>
+  </div>
+  <div class="wrap footer-bottom">
+    <p>© <span id="year">2026</span> Amazing Sushi AYCE. All rights reserved.</p>
+  </div>
+</footer>
+
+<nav class="action-bar" aria-label="Quick actions">
+  <a href="tel:+14079883491">
+    <svg class="icon" aria-hidden="true"><use href="#i-phone"/></svg>
+    Call
+  </a>
+  <a href="https://www.google.com/maps/dir/?api=1&amp;destination=6275+Westwood+Blvd%2C+Orlando%2C+FL+32821" target="_blank" rel="noopener">
+    <svg class="icon" aria-hidden="true"><use href="#i-pin"/></svg>
+    Directions
+  </a>
+  <a class="action-primary" href="order.html">
+    Order takeout
+  </a>
+</nav>
+
+<dialog class="lightbox" id="lightbox" aria-label="Photo viewer">
+  <figure>
+    <img id="lightbox-img" alt="">
+    <figcaption id="lightbox-caption"></figcaption>
+  </figure>
+  <button class="lb-btn lb-close" type="button" aria-label="Close photo viewer">
+    <svg class="icon" aria-hidden="true"><use href="#i-close"/></svg>
+  </button>
+  <button class="lb-btn lb-prev" type="button" aria-label="Previous photo">
+    <svg class="icon" aria-hidden="true"><use href="#i-prev"/></svg>
+  </button>
+  <button class="lb-btn lb-next" type="button" aria-label="Next photo">
+    <svg class="icon" aria-hidden="true"><use href="#i-next"/></svg>
+  </button>
+</dialog>
+
+</body>
+</html>

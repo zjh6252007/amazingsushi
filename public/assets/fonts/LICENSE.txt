@@ -1,0 +1,12 @@
+The font files in this folder are open-source typefaces distributed through
+Google Fonts under the SIL Open Font License, Version 1.1, which allows them
+to be used and hosted on a website free of charge.
+
+  Bricolage Grotesque   https://fonts.google.com/specimen/Bricolage+Grotesque
+  Figtree               https://fonts.google.com/specimen/Figtree
+  DM Mono               https://fonts.google.com/specimen/DM+Mono
+  Dela Gothic One       https://fonts.google.com/specimen/Dela+Gothic+One
+                        (subset: only the four characters used on the site)
+
+Each page above names the font's designers and copyright holders.
+Full license text: https://openfontlicense.org/open-font-license-official-text/
