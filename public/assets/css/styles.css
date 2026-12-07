@@ -846,12 +846,19 @@ h2.display { font-size: clamp(2rem, 4.2vw, 3.25rem); }
   .sushi-strip figure { height: clamp(8rem, 34vw, 12rem); }
 }
 
+/* ---------- Kitchen appetizers ---------- */
+.kitchen-photo {
+  width: 100%;
+  height: auto;
+  border-radius: var(--radius);
+}
+
 /* ---------- Drinks ---------- */
 
-/* Six picks from the bar. Every picture is the same 4:5 tile, so bottles and glasses line up. */
+/* Every picture is the same 4:5 tile, so bottles and glasses line up. */
 .pours {
   display: grid;
-  grid-template-columns: repeat(6, minmax(0, 1fr));
+  grid-template-columns: repeat(5, minmax(0, 1fr));
   gap: clamp(.75rem, 1.4vw, 1.25rem);
 }
 .pour { display: grid; align-content: start; gap: .3rem; min-width: 0; }
