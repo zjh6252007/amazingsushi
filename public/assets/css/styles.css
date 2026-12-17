@@ -753,13 +753,17 @@ h2.display { font-size: clamp(2rem, 4.2vw, 3.25rem); }
   pointer-events: none;
 }
 
+.shot-daylight figcaption {
+  background: radial-gradient(ellipse 15rem 4.4rem at left bottom, rgb(10 8 6 / .8) 0%, rgb(10 8 6 / .55) 52%, transparent 100%);
+  text-shadow: 0 1px 3px rgb(0 0 0 / .95);
+}
+
 .shot-a { grid-column: span 7; grid-row: span 2; }
 .shot-b,
 .shot-c { grid-column: span 5; }
 .shot-d,
 .shot-e,
 .shot-f { grid-column: span 4; }
-.shot-f img { object-position: 50% 78%; }
 
 @media (max-width: 700px) {
   .gallery {
