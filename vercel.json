@@ -29,5 +29,6 @@
     }
   ],
   "framework": null,
+  "buildCommand": "node scripts/check-site.mjs",
   "outputDirectory": "public"
 }
