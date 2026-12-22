@@ -1,5 +1,13 @@
 {
   "$schema": "https://openapi.vercel.sh/vercel.json",
+  "redirects": [
+    {
+      "source": "/order.html",
+      "has": [{ "type": "query", "key": "qr", "value": "1" }],
+      "destination": "/qr.html",
+      "permanent": false
+    }
+  ],
   "headers": [
     {
       "source": "/(.*)",

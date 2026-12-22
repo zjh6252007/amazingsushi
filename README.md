@@ -12,6 +12,14 @@ python -m http.server 8000 --directory public
 
 然后打开 http://localhost:8000/ 。主要入口是 `public/index.html`、`public/menu.html` 和 `public/order.html`；样式、脚本、字体、图片和响应式封面视频位于 `public/assets/`。
 
+## 堂食扫码菜单
+
+- 新桌卡直接用 `/qr.html`。已印的堂食桌卡 `/order.html?qr=1#apps-kitchen` 由 Vercel 按参数转到同一页，请保留此规则。普通 `/order.html` 仍是外带演示。指向 Toast 的二维码与本站无关。
+- 堂食以 AS 菜单 v12 第 1–2 页为准。`public/assets/js/ayce-menu.js` 维护午晚餐菜品、用料、份量和标识，`public/qr.html` 维护价格与规则。外带的 `menu-data.js` 与堂食独立，只有图片共用 `public/assets/img/menu-demo/`；无对应照片的菜用文字列出。
+- 扫码菜单可在顶部或分类面板切换 English / Español，首次按浏览器语言选择，之后优先读取本机偏好。按英文菜名在 `public/assets/js/ayce-es.js` 中更新西语译名和说明；价格、份量和图片沿用同一份数据。用餐规则修改时请同步检查 `qr.html` 中的两种语言。
+- 默认根据奥兰多的星期与时段预选，节假日为全天晚餐，客人可手动切换。维护后检查两种餐段、原桌卡路径和普通外卖路径。
+- 印刷前用未登录手机扫码检查正式域名。带 Vercel 登录保护的预览地址只供内测。
+
 ## 部署和演示范围
 
 - Vercel 的静态输出目录为 `public`，配置见 `vercel.json`。当前演示配置要求搜索引擎不要索引。

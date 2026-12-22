@@ -1,0 +1,142 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title data-es="Menú de bufé libre | Amazing Sushi AYCE, Orlando">All You Can Eat · Dine-In Menu | Amazing Sushi AYCE, Orlando</title>
+  <meta name="robots" content="noindex">
+  <meta name="theme-color" content="#1c1d20">
+  <link rel="icon" href="favicon.ico" sizes="any">
+  <link rel="apple-touch-icon" href="apple-touch-icon.png">
+  <link rel="stylesheet" href="assets/css/styles.css">
+  <link rel="stylesheet" href="assets/css/qr-menu.css">
+  <script src="assets/js/ayce-menu.js" defer></script>
+  <script src="assets/js/ayce-es.js" defer></script>
+  <script src="assets/js/qr-menu.js" defer></script>
+</head>
+<body>
+  <header class="intro">
+    <div class="wrap">
+      <div class="topline">
+        <img src="assets/img/logo.png" width="210" height="70" alt="Amazing Sushi AYCE">
+        <div class="languages" role="group" aria-label="Menu language" data-es-label="Idioma del menú" hidden>
+          <button type="button" lang="en" value="en" aria-pressed="true">English</button>
+          <button type="button" lang="es" value="es" aria-pressed="false">Español</button>
+        </div>
+      </div>
+      <h1><span data-es="Bufé libre">All you can eat</span><span>.</span></h1>
+      <div class="service">
+        <p><span data-es="Pide al mesero.">Order with your server.</span>
+          <span data-es="90 min desde que te sientas.">90 minutes from seating.</span></p>
+        <button id="prices" type="button" aria-controls="rules" aria-haspopup="dialog"><span data-es="Precios y reglas">Prices &amp; rules</span> <span aria-hidden="true">↗</span></button>
+      </div>
+      <div class="meals" role="group" aria-label="Choose a dine-in menu" data-es-label="Elige el menú" hidden>
+        <button type="button" value="lunch" aria-pressed="false">
+          <span data-es="Almuerzo">Lunch</span> <strong>$24.95</strong>
+        </button>
+        <button type="button" value="dinner" aria-pressed="false">
+          <span data-es="Cena">Dinner</span> <strong>$36.95</strong>
+        </button>
+      </div>
+      <p id="hours" aria-live="polite"></p>
+    </div>
+  </header>
+
+  <main>
+    <div id="tools" hidden>
+      <div class="wrap">
+        <div class="finder">
+          <label>
+            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="7"/><path d="m16 16 5 5"/></svg>
+            <input id="query" type="search" placeholder="Search menu" aria-label="Search dishes or ingredients" data-es-label="Buscar platos o ingredientes" autocomplete="off" enterkeyhint="search">
+          </label>
+          <button id="browse" type="button" aria-haspopup="dialog" aria-controls="sections">
+            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5h13M8 12h13M8 19h13M3 5h.1M3 12h.1M3 19h.1"/></svg>
+            <span data-es="Secciones">Sections</span>
+          </button>
+        </div>
+        <div id="filters" role="group" aria-label="Filter by category" data-es-label="Filtrar por categoría"></div>
+      </div>
+    </div>
+
+    <div class="wrap">
+      <div id="fallback">
+        <p lang="en">If the menu does not load, ask your server or <a href="qr.html">reload</a>.</p>
+        <p lang="es">Si el menú no carga, pídeselo al mesero o <a href="qr.html">vuelve a cargar la página</a>.</p>
+      </div>
+      <p id="summary" role="status"></p>
+      <div id="empty" hidden>
+        <h2 data-es="Sin resultados">No matches</h2>
+        <p data-es="Prueba con otro plato o revisa todas las secciones.">Try another dish or check all sections.</p>
+        <button type="button" id="reset" data-es="Ver todos los platos">Show all dishes</button>
+        <button type="button" id="try-other"></button>
+      </div>
+      <div id="dishes"></div>
+      <footer>
+        <p data-es="Las fotos son ilustrativas. Consulta las porciones indicadas. Antes de pedir, informa al mesero si tienes alguna alergia o condición médica.">Photos are illustrative. Follow the listed portions. Please let your server know about any allergies or medical conditions before ordering.</p>
+        <p data-es="Consumir carnes, aves, pescados, mariscos o huevos crudos o poco cocidos puede aumentar el riesgo de contraer enfermedades transmitidas por los alimentos.">Consuming raw or undercooked meats, poultry, seafood, shellfish or eggs may increase your risk of foodborne illness.</p>
+        <a href="#top" data-es="Volver arriba ↑">Back to top ↑</a>
+      </footer>
+    </div>
+  </main>
+
+  <dialog id="rules" aria-labelledby="rules-title">
+    <div class="sheet-head">
+      <h2 id="rules-title" data-es="Precios y reglas del bufé">Dine-in prices &amp; rules</h2>
+      <button class="close" type="button" aria-label="Close prices and rules" data-es-label="Cerrar precios y reglas">×</button>
+    </div>
+    <div class="policy">
+      <table aria-label="All you can eat prices per person" data-es-label="Precios del bufé por persona">
+        <thead><tr><th scope="col" data-es="Por persona">Per person</th><th scope="col" data-es="Almuerzo">Lunch</th><th scope="col" data-es="Cena">Dinner</th></tr></thead>
+        <tbody>
+          <tr><th scope="row" data-es="Adultos">Adults</th><td>$24.95</td><td>$36.95</td></tr>
+          <tr><th scope="row" data-es="Niños de 7 a 11 años">Kids 7–11</th><td>$16.95</td><td>$19.95</td></tr>
+          <tr><th scope="row" data-es="Niños de 3 a 6 años">Kids 3–6</th><td>$11.95</td><td>$13.95</td></tr>
+        </tbody>
+      </table>
+      <div lang="en">
+        <p><strong>Lunch:</strong> Mon–Fri, noon–3:30 pm, excluding holidays.<br>
+          <strong>Dinner:</strong> Weekdays from 3:30 pm. All day on weekends and holidays.</p>
+        <ul>
+          <li>Everyone at the table must choose the same menu. The <strong>90-minute</strong> limit starts when you’re seated.</li>
+          <li>Please order in small rounds. Leftovers are charged at <strong>$2 per piece</strong> of sushi and <strong>$13.99 per pound</strong> for kitchen dishes.</li>
+          <li>Soy paper substitution: <strong>$1 per roll.</strong></li>
+          <li>An <strong>18% gratuity</strong> applies to parties of 6 or more.</li>
+        </ul>
+        <p>Please tell your server about allergies or medical conditions before ordering. Some items may be served raw or undercooked. Consuming raw or undercooked meats, poultry, seafood, shellfish or eggs may increase your risk of foodborne illness.</p>
+      </div>
+      <div lang="es" hidden>
+        <p><strong>Almuerzo:</strong> De lunes a viernes, de 12:00 a 3:30 p. m., excepto festivos.<br>
+          <strong>Cena:</strong> De lunes a viernes desde las 3:30 p. m. Todo el día los fines de semana y festivos.</p>
+        <ul>
+          <li>Toda la mesa debe elegir el mismo menú. Los <strong>90 minutos</strong> empiezan a contar al sentarse.</li>
+          <li>Pide porciones pequeñas en cada ronda. Por la comida que sobre se cobran <strong>$2 por pieza</strong> de sushi y <strong>$13.99 por libra</strong> de platos de cocina.</li>
+          <li>Cambio a papel de soya: <strong>$1 por rollo.</strong></li>
+          <li>Se añade un <strong>18% de propina</strong> a grupos de 6 personas o más.</li>
+        </ul>
+        <p>Antes de pedir, informa al mesero si tienes alguna alergia o condición médica. Algunos platos pueden servirse crudos o poco cocidos. Consumir carnes, aves, pescados, mariscos o huevos crudos o poco cocidos puede aumentar el riesgo de contraer enfermedades transmitidas por los alimentos.</p>
+      </div>
+    </div>
+  </dialog>
+  <dialog id="sections" aria-labelledby="sections-title">
+    <div class="sheet-head">
+      <h2 id="sections-title">Jump to a section</h2>
+      <button class="close" type="button" aria-label="Close sections" data-es-label="Cerrar secciones">×</button>
+    </div>
+    <div id="section-list"></div>
+    <button type="button" id="switch-menu"></button>
+  </dialog>
+  <dialog id="detail" aria-labelledby="dish-name">
+    <button class="close" type="button" aria-label="Close dish details" data-es-label="Cerrar detalles del plato">×</button>
+    <img id="dish-image" width="240" height="240" alt="">
+    <div class="detail-copy">
+      <p id="dish-category"></p>
+      <h2 id="dish-name"></h2>
+      <p id="english-name" lang="en" hidden></p>
+      <p id="description"></p>
+      <p id="serving"></p>
+      <small id="photo-note"></small>
+    </div>
+  </dialog>
+</body>
+</html>

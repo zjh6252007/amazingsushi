@@ -764,6 +764,7 @@ h2.display { font-size: clamp(2rem, 4.2vw, 3.25rem); }
 .shot-d,
 .shot-e,
 .shot-f { grid-column: span 4; }
+.shot-f img { object-position: 50% 78%; }
 
 @media (max-width: 700px) {
   .gallery {
