@@ -51,7 +51,8 @@
 
 .order-head {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) auto;
+  /* The text column keeps room for its longest line; the photos take the rest, up to 22rem. */
+  grid-template-columns: minmax(22rem, 1fr) minmax(0, 22rem);
   gap: 1.5rem;
   align-items: center;
 }
@@ -78,15 +79,22 @@
 .order-meta a { text-underline-offset: .2em; }
 .order-meta a:hover { color: var(--coral); }
 
-.order-plates {
-  position: relative;
-  width: 14.5rem;
-  aspect-ratio: 29 / 21;
+/* Three tall photos of one size with soft corners, stepped: the left one in the middle,
+   the middle one higher, the right one lower. The files are cut to this 7:16 shape. */
+.order-strip {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: .75rem;
 }
-.order-plates .plate { border-width: .4rem; }
-.order-plates .plate-1 { width: 62%; top: 0; right: 0; }
-.order-plates .plate-2 { width: 47%; left: 0; bottom: 0; }
-.order-plates .plate-3 { width: 30%; left: 12%; top: 0; }
+.order-strip img {
+  width: 100%;
+  aspect-ratio: 7 / 16;
+  margin-block: 1.75rem;
+  border-radius: 1.125rem;
+  object-fit: cover;
+}
+.order-strip img:nth-child(2) { margin-block: 0 3.5rem; }
+.order-strip img:nth-child(3) { margin-block: 3.5rem 0; }
 
 /* ---------- Section links ---------- */
 
@@ -445,7 +453,7 @@
 
 @media (max-width: 1180px) {
   .order-head { grid-template-columns: minmax(0, 1fr); }
-  .order-plates { display: none; }
+  .order-strip { display: none; }
 }
 
 @media (max-width: 960px) {
