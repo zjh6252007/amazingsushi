@@ -1,6 +1,7 @@
 /* Dine-in only. AS v12, pages 1 (lunch) and 2 (dinner).
    Photo keys are relative to menu-demo/. The dine-in-v2/ set shows table portions.
-   Leave the key empty for text-only entries rather than showing a different dish. */
+   Leave the key empty for text-only entries rather than showing a different dish.
+   Phones keep a photo for a day, so a replaced photo gets a new file name. */
 window.getDineInMenu = function (meal) {
   const dinner = meal === 'dinner';
 
@@ -213,13 +214,13 @@ window.getDineInMenu = function (meal) {
 
   function soupsAndSalads() {
     const misoSoup = item('Miso Soup', 'soup-miso-soup');
-    const clearSoup = item('Clear Soup', 'dine-in-v2/soup-clear-soup');
+    const clearSoup = item('Clear Soup', 'dine-in-v2/clear-soup-mushroom-scallion');
     const houseSalad = item('House Salad', 'dine-in-v2/house-salad-lettuce-carrot');
     const avocadoSalad = item('Avocado Salad', 'dine-in-v2/avocado-salad');
     const spicyKaniSalad = item('Spicy Kani Salad', 'salad-spicy-kani-salad');
     const seaweedSalad = item('Seaweed Salad', 'salad-seaweed-salad');
     const salmonSkinSalad = item('Salmon Skin Salad', '');
-    const cucumberSalad = item('Cucumber Salad', '');
+    const cucumberSalad = item('Cucumber Salad', 'dine-in-v2/cucumber-salad');
 
     return dinner ? [
       misoSoup, clearSoup, houseSalad, cucumberSalad,
