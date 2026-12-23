@@ -51,8 +51,8 @@
 
 .order-head {
   display: grid;
-  /* The text column keeps room for its longest line; the photos take the rest, up to 22rem. */
-  grid-template-columns: minmax(22rem, 1fr) minmax(0, 22rem);
+  /* The text column keeps room for its longest line; the photos take the rest, up to 18rem. */
+  grid-template-columns: minmax(22rem, 1fr) minmax(0, 18rem);
   gap: 1.5rem;
   align-items: center;
 }
@@ -79,22 +79,33 @@
 .order-meta a { text-underline-offset: .2em; }
 .order-meta a:hover { color: var(--coral); }
 
-/* Three tall photos of one size with soft corners, stepped: the left one in the middle,
-   the middle one higher, the right one lower. The files are cut to this 7:16 shape. */
-.order-strip {
+/* Four tall photos of one size with soft corners: one on each side, and two stacked
+   between them that reach higher and lower. The files are cut to this 1:2 shape. */
+.order-photos {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: .75rem;
+  align-items: center;
+  gap: .625rem;
 }
-.order-strip img {
+.order-photos div { display: grid; gap: .625rem; }
+.order-photos img {
   width: 100%;
-  aspect-ratio: 7 / 16;
-  margin-block: 1.75rem;
+  aspect-ratio: 1 / 2;
   border-radius: 1.125rem;
   object-fit: cover;
 }
-.order-strip img:nth-child(2) { margin-block: 0 3.5rem; }
-.order-strip img:nth-child(3) { margin-block: 3.5rem 0; }
+/* A slow drift up and down, each photo on its own beat. The two stacked photos
+   keep nearly the same beat, so the gap between them stays open. */
+@media (prefers-reduced-motion: no-preference) {
+  .order-photos img { animation: photo-float 7s ease-in-out -1s infinite alternate; }
+  .order-photos div img:last-child { animation-delay: -1.8s; }
+  .order-photos > img:first-child { animation-duration: 8s; animation-delay: -5s; }
+  .order-photos > img:last-child { animation-duration: 6s; animation-delay: -3.5s; }
+}
+@keyframes photo-float {
+  from { transform: translateY(-.35rem); }
+  to { transform: translateY(.35rem); }
+}
 
 /* ---------- Section links ---------- */
 
@@ -453,7 +464,7 @@
 
 @media (max-width: 1180px) {
   .order-head { grid-template-columns: minmax(0, 1fr); }
-  .order-strip { display: none; }
+  .order-photos { display: none; }
 }
 
 @media (max-width: 960px) {
