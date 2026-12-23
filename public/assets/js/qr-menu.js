@@ -1,6 +1,10 @@
 /* Read-only dine-in menu. No takeout catalog, basket or checkout. */
 (() => {
   'use strict';
+  // Orlando dates (MM-DD) with the dinner menu and pricing all day, whatever the weekday.
+  // Keep in step with the rules in qr.html and the holiday notice.
+  const DINNER_ALL_DAY = ['12-25', '01-01'];
+
   const byId = id => document.getElementById(id);
   const tools = byId('tools');
   const filters = byId('filters');
@@ -8,6 +12,9 @@
   const sections = byId('sections');
   const detail = byId('detail');
   const rules = byId('rules');
+  // Seasonal and optional: qr.html can drop the holiday card and its sheet when the season is over.
+  const holiday = document.querySelector('#holiday');
+  const holidayCard = document.querySelector('#holiday-card');
   const meals = document.querySelector('.meals');
   const spanish = window.ayceSpanish;
   const languageBar = document.querySelector('.languages');
@@ -23,12 +30,31 @@
     return local(english, spanish?.headings[english]);
   }
 
-  function preferredLanguage() {
+  // The bar menu page reads and writes the same choice.
+  function savedLanguage() {
     try {
       const saved = localStorage.getItem(preference);
       if (saved === 'en' || saved === 'es') return saved;
     } catch { /* Storage may be disabled in a QR scanner. */ }
-    return /^es(-|$)/i.test(navigator.language) ? 'es' : 'en';
+    return null;
+  }
+
+  function preferredLanguage() {
+    return savedLanguage() || (/^es(-|$)/i.test(navigator.language) ? 'es' : 'en');
+  }
+
+  // The card shows from data-from to data-until (Orlando dates, YYYY-MM-DD, both included).
+  function holidayNoticeDue() {
+    try {
+      const parts = new Intl.DateTimeFormat('en-US', {
+        timeZone: 'America/New_York', year: 'numeric', month: '2-digit', day: '2-digit'
+      }).formatToParts(new Date());
+      const part = type => parts.find(p => p.type === type).value;
+      const today = part('year') + '-' + part('month') + '-' + part('day');
+      return today >= holidayCard.dataset.from && today <= holidayCard.dataset.until;
+    } catch {
+      return false; // Without a reliable date, say nothing.
+    }
   }
 
   // Keep a second copy in Sections so guests don't have to scroll back to the top.
@@ -53,6 +79,12 @@
     if (className) node.className = className;
     if (text) node.textContent = text;
     return node;
+  }
+
+  function barLink(className, text) {
+    const link = element('a', className, text);
+    link.href = 'drinks.html';
+    return link;
   }
 
   function show(dialog) {
@@ -159,6 +191,18 @@
       scrollToMenu(block);
     });
     byId('section-list').append(jump);
+    if (source.id === 'drinks') {
+      // This section lists the soft drinks. Point to the bar menu from here and from Sections.
+      block.append(barLink('bar-note', local('Sake, cocktails, wine and beer are on the bar menu',
+        'El sake, los cocteles, el vino y la cerveza están en el menú del bar')));
+      const row = barLink('', local('Bar menu: sake, cocktails, wine & beer', 'Menú del bar: sake, cocteles, vino y cerveza'));
+      const chevron = element('span', '', '›');
+      chevron.setAttribute('aria-hidden', 'true');
+      row.append(chevron);
+      // Close the sheet first, so coming back from the bar menu shows the dishes again.
+      row.addEventListener('click', () => sections.close());
+      byId('section-list').append(row);
+    }
     return { group, items, block, count };
   }
 
@@ -214,7 +258,7 @@
       : local('Mon–Fri from 3:30\u00a0pm · All day weekends & holidays.',
         'Lun–vie desde las 3:30 p. m. · Todo el día los fines de semana y festivos.');
     const otherMenu = lunch ? 'la cena' : 'el almuerzo';
-    byId('switch-menu').textContent = local('Switch to ' + other + ' menu', 'Cambiar a ' + otherMenu);
+    byId('switch-menu').textContent = local('Switch to ' + other + ' menu', lunch ? 'Cambiar a la cena' : 'Cambiar al almuerzo');
     byId('try-other').textContent = local('Search ' + other + ' instead', 'Buscar en ' + otherMenu);
     byId('sections-title').textContent = local(mealName() + ' sections', 'Secciones: ' + mealName());
     byId('dishes').replaceChildren();
@@ -261,14 +305,17 @@
     try { localStorage.setItem(preference, next); } catch { /* Keep this session usable. */ }
   }
 
-  // Suggest a tab by Orlando time, never lock the guest into it (holidays use dinner).
+  // Suggest a tab by Orlando time, never lock the guest into it.
   function suggestedMeal() {
     const parts = new Intl.DateTimeFormat('en-US', {
-      timeZone: 'America/New_York', weekday: 'short', hourCycle: 'h23', hour: 'numeric', minute: 'numeric'
+      timeZone: 'America/New_York', weekday: 'short', month: '2-digit', day: '2-digit',
+      hourCycle: 'h23', hour: 'numeric', minute: 'numeric'
     }).formatToParts(new Date());
     const part = type => parts.find(p => p.type === type).value;
     const minutes = Number(part('hour')) * 60 + Number(part('minute'));
-    return !['Sat', 'Sun'].includes(part('weekday')) && minutes >= 720 && minutes < 930 ? 'lunch' : 'dinner';
+    const lunchDay = !['Sat', 'Sun'].includes(part('weekday')) &&
+      !DINNER_ALL_DAY.includes(part('month') + '-' + part('day'));
+    return lunchDay && minutes >= 720 && minutes < 930 ? 'lunch' : 'dinner';
   }
 
   for (const button of meals.children) {
@@ -303,7 +350,12 @@
   byId('prices').addEventListener('click', () => show(rules));
   byId('browse').addEventListener('click', () => show(sections));
   byId('dish-image').onerror = event => { event.target.hidden = true; };
-  for (const dialog of [sections, detail, rules]) {
+  if (holiday && holidayCard) {
+    holidayCard.hidden = !holidayNoticeDue();
+    holidayCard.addEventListener('click', () => show(holiday));
+  }
+  for (const dialog of [sections, detail, rules, holiday]) {
+    if (!dialog) continue;
     dialog.querySelector('.close').addEventListener('click', () => dialog.close());
     dialog.addEventListener('click', event => {
       if (event.target !== dialog) return;
@@ -321,6 +373,11 @@
       }
       bar.hidden = false;
     }
+    // Back from the bar menu, the browser can restore this page as it was left, with the old language.
+    window.addEventListener('pageshow', event => {
+      const saved = savedLanguage();
+      if (event.persisted && saved && saved !== language) changeLanguage(saved);
+    });
   }
   selectMeal(suggestedMeal());
   byId('fallback').hidden = true;

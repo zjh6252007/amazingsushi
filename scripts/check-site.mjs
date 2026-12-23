@@ -26,7 +26,7 @@ function checkLink(link, from) {
   checkFile(file, from);
 }
 
-for (const page of ['index.html', 'menu.html', 'order.html', 'qr.html']) {
+for (const page of ['index.html', 'menu.html', 'order.html', 'qr.html', 'drinks.html']) {
   checkFile(page, 'Site');
   const html = read(page);
   for (const [, url] of html.matchAll(/\b(?:src|href|poster)=["']([^"']+)["']/gi)) checkLink(url, page);
@@ -52,6 +52,44 @@ const dineIn = read('qr.html');
 assert(takeout.includes('menu-data.js') && !takeout.includes('ayce-menu.js'), 'Check takeout catalog');
 assert(!dineIn.includes('menu-data.js') && /ayce-menu\.js[\s\S]*ayce-es\.js[\s\S]*qr-menu\.js/.test(dineIn),
   'Check QR catalog and language script order');
+
+// Bar menu: reached from the QR menu, separate from both food catalogs, and bilingual like the QR menu.
+const bar = read('drinks.html');
+assert(dineIn.includes('<a class="promo" href="drinks.html">') && bar.includes('href="qr.html"'),
+  'Keep the bar menu card on the QR menu and the way back from the bar menu');
+assert(!bar.includes('menu-data.js') && !bar.includes('ayce-menu.js'), 'Keep the food catalogs off the bar menu');
+for (const [page, html] of [['qr.html', dineIn], ['drinks.html', bar]]) {
+  for (const [, name, es] of html.matchAll(/\bdata-(es(?:-label|-alt)?)="([^"]*)"/g)) {
+    assert(es.trim(), page + ': empty Spanish text in data-' + name);
+  }
+}
+// "50 %" and "50%", or "750 ml" and "750&nbsp;ml", are the same amount.
+const amounts = text => (text.replace(/&nbsp;|\u00a0/g, ' ').match(/\$\d+(?:\.\d+)?|\d+ ?(?:%|ml)/g) || [])
+  .map(amount => amount.replace(' ', ''));
+for (const [, es, en] of bar.matchAll(/\bdata-es="([^"]*)"[^>]*>([^<]*)</g)) {
+  assert.deepEqual(amounts(es), amounts(en), 'drinks.html: prices or sizes differ between "' + en + '" and "' + es + '"');
+}
+for (const [, id] of bar.matchAll(/\bhref="#([^"]+)"/g)) {
+  assert(bar.includes(' id="' + id + '"'), 'drinks.html: the jump link #' + id + ' has no section');
+}
+
+// QR menu script: every element it looks up by id must be on the page, or the menu stops loading.
+// The holiday card is optional. While it is on the page it starts hidden, carries its dates and has its sheet.
+const qrScript = read('assets/js/qr-menu.js');
+for (const [, id] of qrScript.matchAll(/\bbyId\('([^']+)'\)/g)) {
+  assert(dineIn.includes(' id="' + id + '"'), 'qr.html: qr-menu.js needs the element #' + id);
+}
+const [card] = dineIn.match(/<button\b[^>]*\bid="holiday-card"[^>]*>/) || [];
+if (card) {
+  const [, from] = card.match(/\bdata-from="(\d{4}-\d\d-\d\d)"/) || [];
+  const [, until] = card.match(/\bdata-until="(\d{4}-\d\d-\d\d)"/) || [];
+  assert(from && until && from <= until, 'qr.html: check data-from and data-until (YYYY-MM-DD) on #holiday-card');
+  assert(/\shidden[\s>]/.test(card) && dineIn.includes('<dialog id="holiday"'),
+    'qr.html: #holiday-card must start hidden and keep its #holiday sheet');
+}
+const [, dinnerDays] = qrScript.match(/DINNER_ALL_DAY\s*=\s*\[([^\]]*)\]/) || [];
+assert(dinnerDays !== undefined && /^\s*('\d\d-\d\d'\s*(,\s*|$))*$/.test(dinnerDays),
+  'qr-menu.js: DINNER_ALL_DAY lists Orlando dates as MM-DD');
 
 const sectionOrder = {
   lunch: 'soups starters sushi rolls kids dessert drinks special hibachi tempura fried-rice udon soba',

@@ -39,6 +39,25 @@
         </button>
       </div>
       <p id="hours" aria-live="polite"></p>
+      <div class="promos">
+        <!-- Holiday notice. qr-menu.js shows this card from data-from to data-until (Orlando dates,
+             both included), then it hides itself. Next season: change the two dates and the wording
+             here and in #holiday below, or delete both blocks. -->
+        <button class="promo" id="holiday-card" type="button" aria-haspopup="dialog" aria-controls="holiday" data-from="2026-12-14" data-until="2027-01-01" hidden>
+          <img src="assets/img/posters/sushi-christmas-tree-240.webp?v=posters-1" width="240" height="240" alt="" loading="lazy" decoding="async">
+          <span class="promo-copy">
+            <strong data-es="Abrimos durante las fiestas">Open during the holidays</strong>
+            <span data-es="24 y 25 de dic. y 1 de ene. · Horario habitual">Dec 24, Dec 25 &amp; Jan 1 · Regular hours</span>
+          </span>
+        </button>
+        <a class="promo" href="drinks.html">
+          <img src="assets/img/posters/bar-menu-240.webp?v=posters-1" width="240" height="240" alt="" decoding="async">
+          <span class="promo-copy">
+            <strong data-es="Menú del bar">Bar menu</strong>
+            <span data-es="Sake, cocteles, vino y cerveza">Sake, cocktails, wine &amp; beer</span>
+          </span>
+        </a>
+      </div>
     </div>
   </header>
 
@@ -70,6 +89,7 @@
         <p data-es="Prueba con otro plato o revisa todas las secciones.">Try another dish or check all sections.</p>
         <button type="button" id="reset" data-es="Ver todos los platos">Show all dishes</button>
         <button type="button" id="try-other"></button>
+        <a class="bar-note" href="drinks.html" data-es="¿Buscas sake, cocteles, vino o cerveza? Mira el menú del bar">Looking for sake, cocktails, wine or beer? See the bar menu</a>
       </div>
       <div id="dishes"></div>
       <footer>
@@ -125,6 +145,21 @@
     </div>
     <div id="section-list"></div>
     <button type="button" id="switch-menu"></button>
+  </dialog>
+  <dialog id="holiday" aria-labelledby="holiday-title">
+    <div class="sheet-head">
+      <h2 id="holiday-title" data-es="¡Abrimos durante las fiestas!">We are open during the holidays!</h2>
+      <button class="close" type="button" aria-label="Close holiday notice" data-es-label="Cerrar aviso de fiestas">×</button>
+    </div>
+    <!-- The poster and the sushi tree come from the restaurant. The text repeats the poster so it can
+         be read in Spanish and by screen readers; the hours match the home page. -->
+    <div class="holiday">
+      <img src="assets/img/posters/holiday-open-720.webp?v=posters-1" width="720" height="960" alt="" loading="lazy" decoding="async">
+      <p data-es="Nochebuena (24 de dic.), Navidad (25 de dic.) y Año Nuevo (1 de ene.): abrimos en nuestro horario habitual.">Christmas Eve (Dec 24), Christmas Day (Dec 25) and New Year’s Day (Jan 1): open during our regular business hours.</p>
+      <p class="hours-line"><strong data-es="Horario habitual">Regular hours</strong> <span data-es="Dom–jue, 12:00–10:00 p. m.">Sun–Thu, noon–10 pm</span> <span data-es="Vie–sáb, 12:00–11:00 p. m.">Fri–Sat, noon–11 pm</span></p>
+      <p data-es="Navidad y Año Nuevo: menú y precios de cena todo el día.">Christmas Day and New Year’s Day: dinner menu and pricing all day.</p>
+      <img src="assets/img/posters/sushi-christmas-tree-720.webp?v=posters-1" width="720" height="720" alt="" loading="lazy" decoding="async">
+    </div>
   </dialog>
   <dialog id="detail" aria-labelledby="dish-name">
     <button class="close" type="button" aria-label="Close dish details" data-es-label="Cerrar detalles del plato">×</button>

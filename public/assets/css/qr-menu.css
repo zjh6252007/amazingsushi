@@ -25,7 +25,7 @@ h1, h2 { font-family: var(--font-display); font-weight: 750; line-height: 1.08; 
   mask-image: linear-gradient(105deg, transparent 40%, black 115%);
   opacity: .15;
 }
-.topline, .service, .finder, .sheet-head, .heading, #section-list button {
+.topline, .service, .finder, .sheet-head, .heading, #section-list button, #section-list a {
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -86,6 +86,26 @@ h1 span:last-child { color: var(--coral); }
 .meals strong { font-size: .96rem; color: #ffe0a1; }
 .meals button[aria-pressed="true"] { background: var(--maguro-deep); color: white; border-color: var(--coral); }
 #hours { margin-top: .7rem; color: var(--shari); font-size: .92rem; font-weight: 500; text-wrap: balance; }
+/* Notices under the meal buttons: the holiday card (dated in qr.html) and the bar menu link. */
+.promos { display: grid; gap: .55rem; margin-top: .85rem; max-width: 33rem; }
+.promo {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: .75rem;
+  width: 100%;
+  min-height: 4rem;
+  padding: .5rem 2rem .5rem .5rem;
+  border: 1px solid #807269;
+  border-radius: .85rem;
+  background: var(--nori-2);
+  text-align: left;
+  text-decoration: none;
+}
+.promo::after { content: '›'; content: '›' / ''; position: absolute; right: .75rem; top: 50%; transform: translateY(-50%); font-size: 1.3rem; color: var(--tamago); }
+.promo img { flex: none; width: 3rem; height: 3rem; border-radius: .6rem; object-fit: cover; }
+.promo-copy { display: grid; gap: .12rem; min-width: 0; line-height: 1.25; }
+.promo-copy span { color: var(--ink-soft); font-size: .88rem; }
 @media (max-width: 23rem) {
   .languages button { min-width: 4.5rem; padding-inline: .6rem; font-size: .92rem; }
   .service p { font-size: .91rem; }
@@ -158,6 +178,11 @@ h1 span:last-child { color: var(--coral); }
 #empty p { margin: .7rem 0 1.25rem; color: var(--ink-soft); }
 #reset { padding: .85rem 1.35rem; border-radius: 2rem; }
 #try-other, #switch-menu { display: block; width: 100%; padding: 1rem; color: var(--tamago); font-weight: 700; }
+/* Text link to the bar menu: under the soft drinks and when a search finds nothing. */
+.bar-note { display: block; padding: .75rem 0; scroll-margin-top: 9rem; color: #ffe0a1; font-size: .95rem; font-weight: 700; text-decoration: none; }
+/* The arrows are decoration: the empty alternative keeps them out of what screen readers say. */
+.bar-note::after { content: ' ›'; content: ' ›' / ''; }
+.grid + .bar-note { margin-top: .6rem; }
 .heading { margin: 1.65rem 0 1rem; }
 .heading h2 { font-size: clamp(1.42rem, 3vw, 1.9rem); text-wrap: balance; }
 .heading p { color: var(--ink-soft); margin-top: .25rem; font-size: .9rem; }
@@ -213,7 +238,7 @@ h1 span:last-child { color: var(--coral); }
   color: var(--ink-soft);
 }
 @media (hover: hover) {
-  .tile:hover strong, #section-list button:hover { color: var(--tamago); }
+  .tile:hover strong, #section-list button:hover, .promo:hover strong, .bar-note:hover { color: var(--tamago); }
   .tile:hover img { outline: 2px solid var(--tamago); }
 }
 @media (max-width: 42rem) {
@@ -273,7 +298,14 @@ dialog::backdrop { background: #050607ce; }
 .sheet-head h2 { font-size: 1.45rem; }
 #section-list { padding: 0 1.15rem; }
 #switch-menu { position: sticky; bottom: 0; border-top: 1px solid var(--line); background: var(--smoke); }
-#rules { width: min(93%, 30rem); }
+#rules, #holiday { width: min(93%, 30rem); }
+.holiday { padding: 0 1.15rem 1.2rem; font-size: .97rem; }
+.holiday img { width: 100%; border-radius: .9rem; background: var(--gari); }
+.holiday p { margin-top: .8rem; }
+.holiday p:first-of-type { font-weight: 700; }
+.hours-line > * { display: block; }
+.hours-line strong { color: var(--tamago); }
+.holiday p + img { margin-top: 1rem; }
 .policy { padding: 0 1.15rem 1.2rem; font-size: .97rem; }
 .policy table { border-collapse: collapse; width: 100%; font-variant-numeric: tabular-nums; }
 .policy td, .policy th { padding: .53rem .18rem; text-align: right; border-bottom: 1px solid var(--line); }
@@ -282,7 +314,9 @@ dialog::backdrop { background: #050607ce; }
 .policy li { margin-top: .6rem; padding-left: .85rem; border-left: 2px solid var(--coral); }
 .policy p { margin-top: 1rem; }
 .policy p:last-child { font-size: .88rem; color: var(--ink-soft); }
-#section-list button { width: 100%; min-height: 2.75rem; padding-block: .5rem; text-align: left; border-top: 1px solid var(--line); }
+#section-list button, #section-list a { width: 100%; min-height: 2.75rem; padding-block: .5rem; text-align: left; border-top: 1px solid var(--line); }
+/* The bar menu link sits under Drinks in the list. */
+#section-list a { color: var(--tamago); font-weight: 700; text-decoration: none; }
 #detail .close { position: absolute; top: .75rem; right: .75rem; }
 #dish-image { width: 100%; max-height: 49vh; max-height: 49dvh; object-fit: contain; background: var(--nori-2); }
 #detail.long-plate[open] { display: grid; width: min(94%, 40rem); grid-template-columns: minmax(0, 1fr); }
