@@ -216,7 +216,7 @@ window.getDineInMenu = function (meal) {
 
   function soupsAndSalads() {
     const misoSoup = item('Miso Soup', 'soup-miso-soup');
-    const clearSoup = item('Clear Soup', 'dine-in-v2/clear-soup-dark-bowl');
+    const clearSoup = item('Clear Soup', 'dine-in-v2/clear-soup-full-bowl');
     const houseSalad = item('House Salad', 'dine-in-v2/house-salad-lettuce-carrot-red-cabbage');
     const avocadoSalad = item('Avocado Salad', 'dine-in-v2/avocado-salad-dark-bowl');
     const spicyKaniSalad = item('Spicy Kani Salad', 'salad-spicy-kani-salad');
