@@ -195,7 +195,7 @@ window.getDineInMenu = function (meal) {
     const springRoll = item('Spring Roll', 'dine-in-v2/spring-roll-2-pcs', '2 pcs');
     const gyoza = item('Gyoza', 'dine-in-v2/gyoza-4-pcs', '4 pcs');
     const shumai = item('Shumai', 'dine-in-v2/shumai-3-pcs', '3 pcs');
-    const sesameBalls = item('Sesame Balls', 'dine-in-v2/sesame-balls', '2 pcs');
+    const sesameBalls = item('Sesame Balls', 'dine-in-v2/sesame-balls-2-pcs', '2 pcs');
 
     return dinner ? [
       edamame, spicyEdamame, springRoll,
@@ -216,7 +216,7 @@ window.getDineInMenu = function (meal) {
 
   function soupsAndSalads() {
     const misoSoup = item('Miso Soup', 'soup-miso-soup');
-    const clearSoup = item('Clear Soup', 'dine-in-v2/clear-soup-mushroom-scallion');
+    const clearSoup = item('Clear Soup', 'dine-in-v2/clear-soup-dark-bowl');
     const houseSalad = item('House Salad', 'dine-in-v2/house-salad-lettuce-carrot-red-cabbage');
     const avocadoSalad = item('Avocado Salad', 'dine-in-v2/avocado-salad-dark-bowl');
     const spicyKaniSalad = item('Spicy Kani Salad', 'salad-spicy-kani-salad');
