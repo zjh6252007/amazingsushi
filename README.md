@@ -23,12 +23,12 @@ python -m http.server 8000 --directory public
 ## 酒水页和节日通知
 
 - 酒水页是 `/drinks.html`（Bar menu），入口在扫码菜单顶部的卡片、分类面板里 Drinks 下面一行、Drinks 分类末尾，以及搜索无结果时的提示。语言偏好与扫码菜单共用。
-- 餐厅提供的海报放在 `public/assets/img/posters/`。四张酒水海报各有原尺寸和 720 宽两个 WebP：页面里显示 720 宽的，点“View larger”才加载原尺寸；节日弹窗里的两张图只有 720 宽，卡片上的缩略图是 240 宽。页面上每张海报旁边的文字清单是同一内容的英文和西语版本，手机阅读和读屏靠它。换海报或调价时，两个尺寸的图片和 `drinks.html` 里对应的文字、`data-es` 译文要一起改，并把图片地址后的 `?v=posters-1` 换成新编号（图片缓存一天）。季节性海报下架时删掉对应的 `<section>`、顶部的跳转链接，以及页脚里提到它的那半句：英文的 “Holiday cocktails are seasonal.” 和同一个 `data-es` 里的 “Los cocteles navideños son de temporada.”，后半句的 21 岁提示两种语言都保留。
+- 餐厅提供的海报放在 `public/assets/img/posters/`。四张酒水海报各有原尺寸和 720 宽两个 WebP：页面里显示 720 宽的，点“View larger”才加载原尺寸；节日弹窗里的两张图只有 720 宽，卡片上的缩略图是 240 宽。页面上每张海报旁边的文字清单是同一内容的英文和西语版本，手机阅读和读屏靠它。Soft drinks 一栏不在海报上，是纸质堂食菜单 DRINKS 里的那几款（没有标价），和扫码菜单的 Drinks 分类是同一份名单：增减时 `ayce-menu.js`、`ayce-es.js` 和 `drinks.html` 一起改。换海报或调价时，两个尺寸的图片和 `drinks.html` 里对应的文字、`data-es` 译文要一起改，并把图片地址后的 `?v=posters-1` 换成新编号（图片缓存一天）。季节性海报下架时删掉对应的 `<section>`、顶部的跳转链接，以及页脚里提到它的那半句：英文的 “Holiday cocktails are seasonal.” 和同一个 `data-es` 里的 “Los cocteles navideños son de temporada.”，后半句的 21 岁提示两种语言都保留。
 - 扫码菜单顶部的节日卡片和弹窗都在 `qr.html` 里（`#holiday-card` 和 `#holiday`）。卡片上的 `data-from` 和 `data-until` 是奥兰多日期（含首尾两天），期间自动显示，过期自动隐藏。下一个节日改这两个日期和两处文字、海报即可；不再需要时把这两段直接删掉，菜单不受影响。弹窗中的营业时间和节日晚餐价说明与首页一致，首页改动时请同步。
 
 ## 自动检查与发布
 
-- 在仓库根目录用 Node.js 24 运行 `node scripts/check-site.mjs`，无需安装依赖。它检查静态资源、脚本语法、旧桌卡跳转、外卖与堂食目录隔离、双语份量、图片和 AS v12 分类顺序，以及酒水页的双语价格、跳转链接和节日卡片日期。纸质菜单换版时请同步核对脚本里的分类顺序和午晚餐总数。
+- 在仓库根目录用 Node.js 24 运行 `node scripts/check-site.mjs`，无需安装依赖。它检查静态资源、脚本语法、旧桌卡跳转、外卖与堂食目录隔离、双语份量、图片和 AS v12 分类顺序，以及酒水页的双语价格、跳转链接、软饮名单（须与扫码菜单的 Drinks 分类一致）和节日卡片日期。纸质菜单换版时请同步核对脚本里的分类顺序和午晚餐总数。
 - 推送分支后，GitHub Actions 运行 **Site checks**，Vercel 的 GitHub 集成负责部署。建议先推送非 `main` 分支、检查预览和二维码，再合入 `main` 发布正式站。
 - Vercel 在构建时独立运行同一检查，失败时不会切换正式域名。无需在 GitHub 保存 Vercel 令牌，也不要再添加一套重复部署的工作流。
 - 回退时可在 Vercel 选择上一个正常的正式部署，并在 GitHub 撤销有问题的提交，保持 `main` 与线上版本一致。

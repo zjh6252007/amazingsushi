@@ -107,6 +107,9 @@
   font-size: .92rem;
   font-weight: 600;
 }
+/* A list of names only, in two columns as on the printed menu. */
+.two-col { columns: 2; column-gap: 1.5rem; }
+.two-col .drink { break-inside: avoid; }
 footer .back { color: var(--tamago); }
 
 @media (hover: hover) {

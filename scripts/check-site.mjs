@@ -72,6 +72,14 @@ for (const [, es, en] of bar.matchAll(/\bdata-es="([^"]*)"[^>]*>([^<]*)</g)) {
 for (const [, id] of bar.matchAll(/\bhref="#([^"]+)"/g)) {
   assert(bar.includes(' id="' + id + '"'), 'drinks.html: the jump link #' + id + ' has no section');
 }
+// Its soft drinks are the Drinks section of the QR menu: the same names in both languages. Change both together.
+const [, softDrinks = ''] = bar.match(/ id="soft-drinks"[\s\S]*?<ul[^>]*>([\s\S]*?)<\/ul>/) || [];
+assert.equal(
+  [...softDrinks.matchAll(/<strong class="drink-name"(?: data-es="([^"]*)")?>([^<]*)</g)]
+    .map(([, es, en]) => en + ' = ' + (es || en)).join(', '),
+  window.getDineInMenu('dinner').find(section => section.id === 'drinks').items
+    .map(dish => dish.name + ' = ' + window.ayceSpanish.dish(dish, 'drinks', 'dinner').name).join(', '),
+  'drinks.html: Soft drinks must list the Drinks section of the QR menu (ayce-menu.js, Spanish in ayce-es.js)');
 
 // QR menu script: every element it looks up by id must be on the page, or the menu stops loading.
 // The holiday card is optional. While it is on the page it starts hidden, carries its dates and has its sheet.
