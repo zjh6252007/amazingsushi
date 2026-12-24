@@ -9,8 +9,10 @@ window.getDineInMenu = function (meal) {
     return { name, photo, portion, desc, flags };
   }
 
+  // Eight-piece rolls are photographed on long plates, shorter ones as square table portions.
+  // A key that names its own folder keeps it: a five-piece roll photographed on a long plate.
   function special(name, photo, desc, flags = '', pieces = 8) {
-    const folder = pieces === 8 ? 'long-plates/' : 'dine-in-v2/';
+    const folder = photo.includes('/') ? '' : pieces === 8 ? 'long-plates/' : 'dine-in-v2/';
     return item(name + ' Roll', photo && folder + photo, pieces + ' pcs', desc, flags);
   }
 
@@ -19,9 +21,9 @@ window.getDineInMenu = function (meal) {
   function specialRolls() {
     const tokyo = special('Tokyo', 'tokyo-roll-8-pcs',
       'Spicy tuna and avocado topped with tuna, eel sauce and wasabi sauce.', 'Raw');
-    const hotGirl = special('Hot Girl', 'hot-girl-roll-8-pcs',
+    const hotGirl = special('Hot Girl', 'hot-girl-roll-dark-plate-8-pcs',
       'Shrimp tempura and mango topped with spicy tuna and chef’s special sauce.', 'Raw');
-    const orlando = special('Orlando', 'orlando-roll-8-pcs',
+    const orlando = special('Orlando', 'orlando-roll-dark-plate-8-pcs',
       'Shrimp tempura topped with salmon and avocado, with eel sauce and spicy mayo.', 'Raw');
     const mtFuji = special('Mt Fuji', 'mt-fuji-roll-8-pcs',
       'Steamed shrimp, smoked salmon and avocado topped with krabmeat and spicy mayo.', 'Raw');
@@ -35,7 +37,7 @@ window.getDineInMenu = function (meal) {
       'Shrimp tempura, krabmeat and cream cheese in soy paper with eel sauce and spicy mayo.');
     const snowWhite = special('Snow White', 'snow-white-roll-8-pcs',
       'Chicken tempura and cream cheese topped with krabmeat and spicy mayo.');
-    const godzilla = special('Godzilla', '', 'Spicy krab, cream cheese and jalapeño, deep fried and served with ' +
+    const godzilla = special('Godzilla', 'long-plates/godzilla-roll-5-pcs', 'Spicy krab, cream cheese and jalapeño, deep fried and served with ' +
       (dinner ? 'spicy mayo and eel sauce.' : 'chef’s special sauce.'), 'Deep fried', 5);
     const monster = special('Monster', 'monster-roll-5-pcs',
       'Steamed shrimp, krabmeat, cream cheese and avocado in soy paper, deep fried with eel sauce and spicy mayo.', 'Deep fried', 5);
@@ -51,7 +53,7 @@ window.getDineInMenu = function (meal) {
       special('Amazing', 'amazing-roll-8-pcs',
         'Spicy crawfish, avocado and mango topped with spicy tuna and sweet chili sauce.', 'Raw'),
       tokyo,
-      special('Honeymoon', 'honeymoon-roll-8-pcs',
+      special('Honeymoon', 'honeymoon-roll-dark-plate-8-pcs',
         'Spicy salmon topped with tuna, salmon and avocado, with spicy mayo and wasabi mayo.', 'Raw'),
       special('Salmon Lover', 'salmon-lover-roll-8-pcs',
         'Spicy salmon, krabmeat and cucumber topped with salmon, crunch and spicy mayo.', 'Raw'),
@@ -71,7 +73,7 @@ window.getDineInMenu = function (meal) {
         'Shrimp tempura and seaweed salad topped with eel and avocado, with eel sauce and spicy mayo.'),
       snowWhite, monster, godzilla,
       hotGirl, aj,
-      special('First Kiss', 'first-kiss-roll-8-pcs',
+      special('First Kiss', 'first-kiss-roll-dark-plate-8-pcs',
         'Half salmon over shrimp tempura, half tuna over eel and avocado. Served with eel sauce and spicy mayo.', 'Raw'),
       dynamite, mtFuji,
       special('Sunshine', 'sunshine-roll-8-pcs',
@@ -158,8 +160,8 @@ window.getDineInMenu = function (meal) {
     const yellowtail = piece('Yellowtail', sushi ? 'yellowtail-hamachi' : 'yellowtail', true);
     const whiteTuna = piece('White Tuna (Escolar)', 'white-tuna-escolar', true);
     const tilapia = piece('Tilapia (Tai)', 'tilapia-tai', true);
-    const spicyTuna = piece('Spicy Tuna', '', true);
-    const avocado = piece('Avocado', '');
+    const spicyTuna = piece('Spicy Tuna', 'spicy-tuna', true);
+    const avocado = piece('Avocado', 'avocado');
     const shrimp = piece('Shrimp', sushi ? 'shrimp-ebi' : 'shrimp');
     const eel = piece('Eel', 'eel-unagi');
     const beanCurd = piece('Bean Curd (Tofu Skin)', 'bean-curd-inari');
@@ -168,7 +170,7 @@ window.getDineInMenu = function (meal) {
 
     return dinner ? [
       tuna, salmon, yellowtail, whiteTuna, tilapia,
-      piece('Fish Egg (Masago)', 'smelt-roe-masago', true), spicyTuna, piece('Spicy Salmon', '', true),
+      piece('Fish Egg (Masago)', 'smelt-roe-masago', true), spicyTuna, piece('Spicy Salmon', 'spicy-salmon', true),
       piece('Surf Clam', sushi ? 'surf-clam-akagai' : 'surf-clam', true),
       piece('Scallop', sushi ? 'scallop-hotatekai' : 'scallop', true),
       piece('Octopus', 'octopus-tako', true),
@@ -188,24 +190,24 @@ window.getDineInMenu = function (meal) {
     const edamame = item('Edamame', 'apps-kitchen-edamame');
     const spicyEdamame = item('Spicy Edamame', 'apps-kitchen-spicy-edamame');
     const goldenBun = item('Golden Bun', 'dine-in-v2/golden-bun-2-pcs', '2 pcs');
-    const tunaTataki = item('Tuna Tataki', 'dine-in-v2/tuna-tataki-2-pcs', '2 pcs', '', 'Raw');
-    const pepperTuna = item('Pepper Tuna', 'dine-in-v2/pepper-tuna-2-pcs', '2 pcs', '', 'Raw');
+    const tunaTataki = item('Tuna Tataki', 'dine-in-v2/tuna-tataki-microgreens-2-pcs', '2 pcs', '', 'Raw');
+    const pepperTuna = item('Pepper Tuna', 'dine-in-v2/pepper-tuna-microgreens-2-pcs', '2 pcs', '', 'Raw');
     const springRoll = item('Spring Roll', 'dine-in-v2/spring-roll-2-pcs', '2 pcs');
     const gyoza = item('Gyoza', 'dine-in-v2/gyoza-4-pcs', '4 pcs');
     const shumai = item('Shumai', 'dine-in-v2/shumai-3-pcs', '3 pcs');
-    const sesameBalls = item('Sesame Balls', '', '2 pcs');
+    const sesameBalls = item('Sesame Balls', 'dine-in-v2/sesame-balls', '2 pcs');
 
     return dinner ? [
       edamame, spicyEdamame, springRoll,
       item('Fried Calamari', 'dine-in-v2/fried-calamari-4-pcs', '4 pcs'), shumai, gyoza, goldenBun,
-      item('Salmon Tartar', 'apps-sushi-bar-salmon-tartar', '2 oz', '', 'Raw'),
-      item('Tuna Tartar', 'apps-sushi-bar-tuna-tartar', '2 oz', '', 'Raw'),
+      item('Salmon Tartar', 'dine-in-v2/salmon-tartar', '2 oz', '', 'Raw'),
+      item('Tuna Tartar', 'dine-in-v2/tuna-tartar', '2 oz', '', 'Raw'),
       item('Yellowtail Jalapeño', 'dine-in-v2/yellowtail-jalapeno-2-pcs', '2 pcs', '', 'Raw'),
-      item('Salmon Mango', 'dine-in-v2/salmon-mango-2-pcs', '2 pcs', '', 'Raw'), tunaTataki,
-      pepperTuna, item('White Tuna (Escolar) Jalapeño', '', '2 pcs', '', 'Raw'),
+      item('Salmon Mango', 'dine-in-v2/salmon-mango-microgreens-2-pcs', '2 pcs', '', 'Raw'), tunaTataki,
+      pepperTuna, item('White Tuna (Escolar) Jalapeño', 'dine-in-v2/white-tuna-jalapeno', '2 pcs', '', 'Raw'),
       item('Green Mussel', 'dine-in-v2/green-mussel-2-pcs', '2 pcs'),
-      item('Creamy Shrimp', '', '4 pcs'), sesameBalls,
-      item('Takoyaki (Octopus Ball)', 'dine-in-v2/takoyaki-2-pcs', '2 pcs')
+      item('Creamy Shrimp', 'dine-in-v2/creamy-shrimp', '4 pcs'), sesameBalls,
+      item('Takoyaki (Octopus Ball)', 'dine-in-v2/takoyaki-bonito-flakes-2-pcs', '2 pcs')
     ] : [
       edamame, spicyEdamame, goldenBun, tunaTataki, pepperTuna,
       springRoll, gyoza, shumai, sesameBalls
@@ -215,11 +217,11 @@ window.getDineInMenu = function (meal) {
   function soupsAndSalads() {
     const misoSoup = item('Miso Soup', 'soup-miso-soup');
     const clearSoup = item('Clear Soup', 'dine-in-v2/clear-soup-mushroom-scallion');
-    const houseSalad = item('House Salad', 'dine-in-v2/house-salad-lettuce-carrot');
+    const houseSalad = item('House Salad', 'dine-in-v2/house-salad-lettuce-carrot-red-cabbage');
     const avocadoSalad = item('Avocado Salad', 'dine-in-v2/avocado-salad');
     const spicyKaniSalad = item('Spicy Kani Salad', 'salad-spicy-kani-salad');
     const seaweedSalad = item('Seaweed Salad', 'salad-seaweed-salad');
-    const salmonSkinSalad = item('Salmon Skin Salad', '');
+    const salmonSkinSalad = item('Salmon Skin Salad', 'dine-in-v2/salmon-skin-salad');
     const cucumberSalad = item('Cucumber Salad', 'dine-in-v2/cucumber-salad');
 
     return dinner ? [
@@ -245,7 +247,7 @@ window.getDineInMenu = function (meal) {
   function friedRice() {
     const chicken = item('Chicken Fried Rice', 'dine-in-v2/chicken-fried-rice');
     const shrimp = item('Shrimp Fried Rice', 'dine-in-v2/shrimp-fried-rice');
-    const steak = item('Steak Fried Rice', 'dine-in-v2/steak-fried-rice');
+    const steak = item('Steak Fried Rice', 'dine-in-v2/steak-fried-rice-dark-plate');
     const vegetables = item('Vegetable Fried Rice', 'dine-in-v2/vegetable-fried-rice', '', 'Broccoli, carrot, zucchini and cabbage.');
     if (!dinner) return [chicken, shrimp, steak, vegetables];
     return [
@@ -268,8 +270,8 @@ window.getDineInMenu = function (meal) {
   const iceCream = item('Ice Cream', 'dessert-ice-cream', '', 'Vanilla, chocolate or strawberry.');
   const dessert = { id: 'dessert', title: 'Dessert', items: dinner ? [
     item('Fried Banana', 'dine-in-v2/fried-banana-4-pcs', '4 pcs'),
-    item('Fried Oreo', 'dine-in-v2/fried-oreo-2-pcs', '2 pcs'),
-    item('Fried Cheesecake', 'dessert-tempura-cheesecake'), iceCream
+    item('Fried Oreo', 'dine-in-v2/fried-oreo-whipped-cream-2-pcs', '2 pcs'),
+    item('Fried Cheesecake', 'dine-in-v2/fried-cheesecake'), iceCream
   ] : [iceCream] };
 
   // The lunch ice cream is beside Kids' favorites. Dinner desserts follow the kitchen.
