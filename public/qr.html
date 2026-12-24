@@ -24,39 +24,45 @@
           <button type="button" lang="es" value="es" aria-pressed="false">Español</button>
         </div>
       </div>
-      <h1><span data-es="Bufé libre">All you can eat</span><span>.</span></h1>
-      <div class="service">
-        <p><span data-es="Pide al mesero.">Order with your server.</span>
-          <span data-es="90 min desde que te sientas.">90 minutes from seating.</span></p>
-        <button id="prices" type="button" aria-controls="rules" aria-haspopup="dialog"><span data-es="Precios y reglas">Prices &amp; rules</span> <span aria-hidden="true">↗</span></button>
-      </div>
-      <div class="meals" role="group" aria-label="Choose a dine-in menu" data-es-label="Elige el menú" hidden>
-        <button type="button" value="lunch" aria-pressed="false">
-          <span data-es="Almuerzo">Lunch</span> <strong>$24.95</strong>
-        </button>
-        <button type="button" value="dinner" aria-pressed="false">
-          <span data-es="Cena">Dinner</span> <strong>$36.95</strong>
-        </button>
-      </div>
-      <p id="hours" aria-live="polite"></p>
-      <div class="promos">
-        <!-- Holiday notice. qr-menu.js shows this card from data-from to data-until (Orlando dates,
-             both included), then it hides itself. Next season: change the two dates and the wording
-             here and in #holiday below, or delete both blocks. -->
-        <button class="promo" id="holiday-card" type="button" aria-haspopup="dialog" aria-controls="holiday" data-from="2026-12-14" data-until="2027-01-01" hidden>
-          <img src="assets/img/posters/sushi-christmas-tree-240.webp?v=posters-1" width="240" height="240" alt="" loading="lazy" decoding="async">
-          <span class="promo-copy">
-            <strong data-es="Abrimos durante las fiestas">Open during the holidays</strong>
-            <span data-es="24 y 25 de dic. y 1 de ene. · Horario habitual">Dec 24, Dec 25 &amp; Jan 1 · Regular hours</span>
-          </span>
-        </button>
-        <a class="promo" href="drinks.html">
-          <img src="assets/img/posters/bar-menu-240.webp?v=posters-1" width="240" height="240" alt="" decoding="async">
-          <span class="promo-copy">
-            <strong data-es="Menú del bar">Bar menu</strong>
-            <span data-es="Sake, cocteles, vino y cerveza">Sake, cocktails, wine &amp; beer</span>
-          </span>
-        </a>
+      <div class="lead">
+        <div>
+          <h1><span data-es="Bufé libre">All you can eat</span><span>.</span></h1>
+          <div class="service">
+            <p><span data-es="Pide al mesero.">Order with your server.</span>
+              <span data-es="90 min desde que te sientas.">90 minutes from seating.</span></p>
+          </div>
+          <div class="meals" role="group" aria-label="Choose a dine-in menu" data-es-label="Elige el menú" hidden>
+            <button type="button" value="lunch" aria-pressed="false">
+              <span data-es="Almuerzo">Lunch</span> <strong>$24.95</strong>
+            </button>
+            <button type="button" value="dinner" aria-pressed="false">
+              <span data-es="Cena">Dinner</span> <strong>$36.95</strong>
+            </button>
+          </div>
+          <div class="meal-info">
+            <p id="hours" aria-live="polite"></p>
+            <button id="prices" type="button" aria-controls="rules" aria-haspopup="dialog"><span data-es="Precios y reglas">Prices &amp; rules</span> <span aria-hidden="true">›</span></button>
+          </div>
+        </div>
+        <div class="promos">
+          <!-- Holiday notice. qr-menu.js shows this card from data-from to data-until (Orlando dates,
+               both included), then it hides itself. Next season: change the two dates and the wording
+               here and in #holiday below, or delete both blocks. -->
+          <button class="promo" id="holiday-card" type="button" aria-haspopup="dialog" aria-controls="holiday" data-from="2026-12-14" data-until="2027-01-01" hidden>
+            <img src="assets/img/posters/sushi-christmas-tree-240.webp?v=posters-1" srcset="assets/img/posters/sushi-christmas-tree-240.webp?v=posters-1 240w, assets/img/posters/sushi-christmas-tree-720.webp?v=posters-1 720w" sizes="(min-width: 60rem) 17rem, 3rem" width="240" height="240" alt="" loading="lazy" decoding="async">
+            <span class="promo-copy">
+              <strong data-es="Abrimos durante las fiestas">Open during the holidays</strong>
+              <span class="when"><span data-es="24 y 25 de dic. y 1 de ene.">Dec 24, Dec 25 &amp; Jan 1</span><i> · </i><span data-es="Horario habitual">Regular hours</span></span>
+            </span>
+          </button>
+          <a class="promo" href="drinks.html">
+            <img src="assets/img/posters/bar-menu-240.webp?v=posters-1" srcset="assets/img/posters/bar-menu-240.webp?v=posters-1 240w, assets/img/posters/bar-menu-480.webp?v=posters-1 480w" sizes="(min-width: 60rem) 17rem, 3rem" width="240" height="240" alt="" decoding="async">
+            <span class="promo-copy">
+              <strong data-es="Menú del bar">Bar menu</strong>
+              <span data-es="Sake, cocteles, vino y cerveza">Sake, cocktails, wine &amp; beer</span>
+            </span>
+          </a>
+        </div>
       </div>
     </div>
   </header>

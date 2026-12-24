@@ -252,11 +252,12 @@
     for (const button of meals.children) {
       button.setAttribute('aria-pressed', String(button.value === meal));
     }
-    byId('hours').textContent = lunch
-      ? local('Mon–Fri, noon–3:30\u00a0pm · On holidays, select Dinner.',
-        'Lun–vie, 12:00–3:30 p. m. · En días festivos, elige Cena.')
-      : local('Mon–Fri from 3:30\u00a0pm · All day weekends & holidays.',
-        'Lun–vie desde las 3:30 p. m. · Todo el día los fines de semana y festivos.');
+    const hours = lunch
+      ? [local('Mon–Fri, noon–3:30\u00a0pm', 'Lun–vie, 12:00–3:30\u00a0p.\u00a0m.'),
+        local('On holidays, select Dinner.', 'En días festivos, elige Cena.')]
+      : [local('Mon–Fri from 3:30\u00a0pm', 'Lun–vie desde las 3:30\u00a0p.\u00a0m.'),
+        local('All day weekends & holidays', 'Todo el día los fines de semana y festivos')];
+    byId('hours').replaceChildren(...hours.map(line => element('span', '', line)));
     const otherMenu = lunch ? 'la cena' : 'el almuerzo';
     byId('switch-menu').textContent = local('Switch to ' + other + ' menu', lunch ? 'Cambiar a la cena' : 'Cambiar al almuerzo');
     byId('try-other').textContent = local('Search ' + other + ' instead', 'Buscar en ' + otherMenu);

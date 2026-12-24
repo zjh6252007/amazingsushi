@@ -60,7 +60,7 @@ h1, h2 { font-family: var(--font-display); font-weight: 750; line-height: 1.08; 
 #prices {
   flex: none;
   min-height: 2.75rem;
-  padding: .7rem 0 .7rem .25rem;
+  padding: .5rem 0 .5rem .25rem;
   font-size: .9rem;
   font-weight: 700;
   color: #ffe0a1;
@@ -70,42 +70,82 @@ h1 { margin: .85rem 0 .4rem; font-size: clamp(2.2rem, 5vw, 3.3rem); }
 h1 span:last-child { color: var(--coral); }
 .intro p { font-size: .98rem; font-weight: 600; }
 .service p span:last-child { display: block; color: var(--ink-soft); font-weight: 400; }
-.meals { display: flex; margin-top: .85rem; gap: .65rem; max-width: 33rem; }
+/* The dine-in header: the meal choice, then the notices. Side by side on a wide screen. */
+.lead { display: grid; gap: .8rem; margin-top: .85rem; }
+.lead h1 { margin-top: 0; }
+/* One line where it fits, otherwise one sentence per line. */
+.lead .service p span { display: inline-block; }
+/* Lunch and Dinner share one frame, like the language switch: it is one choice, not two links. */
+.meals {
+  display: flex;
+  margin-top: .85rem;
+  padding: .25rem;
+  gap: .25rem;
+  border: 1px solid #807269;
+  border-radius: 1rem;
+  background: var(--nori);
+}
 .meals button {
   display: flex;
   flex: 1;
   align-items: baseline;
   justify-content: space-between;
-  padding: .8rem .95rem;
+  padding: .7rem .9rem;
   gap: .3rem;
-  border-radius: .85rem;
-  border: 1px solid #807269;
-  background: var(--nori-2);
+  border-radius: .75rem;
   font-weight: 700;
 }
 .meals strong { font-size: .96rem; color: #ffe0a1; }
-.meals button[aria-pressed="true"] { background: var(--maguro-deep); color: white; border-color: var(--coral); }
-#hours { margin-top: .7rem; color: var(--shari); font-size: .92rem; font-weight: 500; text-wrap: balance; }
-/* Notices under the meal buttons: the holiday card (dated in qr.html) and the bar menu link. */
-.promos { display: grid; gap: .55rem; margin-top: .85rem; max-width: 33rem; }
+.meals button[aria-pressed="true"] { background: var(--maguro-deep); color: white; }
+.meal-info { display: flex; align-items: center; justify-content: space-between; gap: .75rem; margin-top: .55rem; }
+#hours { color: var(--shari); font-size: .92rem; font-weight: 500; }
+#hours span { display: block; }
+#hours span + span { color: var(--ink-soft); font-weight: 400; }
+/* Notices: the holiday card (dated in qr.html) and the bar menu link. One list on a phone,
+   cards side by side on a tablet, photo cards beside the meal choice on a wide screen.
+   Out of season only the bar menu is left, so every layout also works with a single card. */
+.promos { display: grid; border: 1px solid var(--line); border-radius: 1rem; background: var(--nori-2); overflow: hidden; }
 .promo {
   position: relative;
   display: flex;
   align-items: center;
   gap: .75rem;
   width: 100%;
-  min-height: 4rem;
+  min-height: 3.75rem;
   padding: .5rem 2rem .5rem .5rem;
-  border: 1px solid #807269;
-  border-radius: .85rem;
-  background: var(--nori-2);
   text-align: left;
   text-decoration: none;
 }
-.promo::after { content: '›'; content: '›' / ''; position: absolute; right: .75rem; top: 50%; transform: translateY(-50%); font-size: 1.3rem; color: var(--tamago); }
-.promo img { flex: none; width: 3rem; height: 3rem; border-radius: .6rem; object-fit: cover; }
+.promo:focus-visible { outline-offset: -3px; }
+.promo:not([hidden]) + .promo { border-top: 1px solid var(--line); }
+.promo::after { content: '›'; content: '›' / ''; position: absolute; right: .85rem; top: 50%; transform: translateY(-50%); font-size: 1.3rem; color: var(--tamago); }
+.promo img { flex: none; width: 2.75rem; height: 2.75rem; border-radius: .6rem; object-fit: cover; }
 .promo-copy { display: grid; gap: .12rem; min-width: 0; line-height: 1.25; }
 .promo-copy span { color: var(--ink-soft); font-size: .88rem; }
+.when span:last-child { white-space: nowrap; }
+@media (min-width: 42rem) {
+  .promos { grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); gap: .8rem; border: 0; border-radius: 0; background: none; overflow: visible; }
+  .promo, .promo:not([hidden]) + .promo { border: 1px solid var(--line); border-radius: 1rem; background: var(--nori-2); }
+}
+@media (min-width: 60rem) {
+  .intro:has(.lead) { padding-bottom: 1.5rem; }
+  .lead { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 2.5rem; }
+  /* The photos share one row and take the height the text leaves: they always match each other,
+     and the cards end on the same line as the meal choice. */
+  .promos { grid-template-rows: minmax(8.5rem, 1fr) auto; row-gap: 0; }
+  .promo { display: grid; grid-row: span 2; grid-template-rows: minmax(0, 1fr) auto; grid-template-rows: subgrid; align-items: start; gap: 0; padding: 0; overflow: hidden; }
+  .promo img { width: 100%; height: 0; min-height: 100%; border-radius: 0; object-position: top; }
+  .promo-copy { padding: .75rem 2.1rem .85rem 1rem; }
+  /* Dates and hours each get their own line here, so the dot between them goes. */
+  .when span { display: block; }
+  .when i { display: none; }
+  .promo::after { top: auto; bottom: 1.35rem; transform: none; line-height: 1; }
+  /* A single card turns sideways instead of stretching its photo across the column. */
+  .promo:only-child, .promo[hidden] + .promo { display: flex; align-items: center; }
+  .promo:only-child img, .promo[hidden] + .promo img { width: 45%; }
+  .promo:only-child .promo-copy, .promo[hidden] + .promo .promo-copy { padding: 1rem 2.5rem 1rem 1.5rem; font-size: 1.15rem; }
+  .promo:only-child::after, .promo[hidden] + .promo::after { top: 50%; bottom: auto; transform: translateY(-50%); }
+}
 @media (max-width: 23rem) {
   .languages button { min-width: 4.5rem; padding-inline: .6rem; font-size: .92rem; }
   .service p { font-size: .91rem; }
