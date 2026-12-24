@@ -214,7 +214,7 @@ h1 span:last-child { color: var(--coral); }
 #special .grid { grid-template-columns: repeat(auto-fill, minmax(min(100%, 19rem), 1fr)); }
 #special .tile:not(.long-plate) img { float: left; width: 46%; margin-right: .85rem; }
 /* Normal grid flow keeps later dishes from jumping ahead of a wide plate. */
-#rolls .long-plate { grid-column: span 2; }
+:is(#rolls, #tempura) .long-plate { grid-column: span 2; }
 .labels { display: flex; gap: .1rem .65rem; flex-wrap: wrap; font-size: .87rem; font-weight: 700; color: var(--tamago); }
 .flags { color: var(--coral); }
 .text-only {
@@ -243,8 +243,8 @@ h1 span:last-child { color: var(--coral); }
 }
 @media (max-width: 42rem) {
   .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.25rem .85rem; }
-  /* Use the spare half-row before a wide roll instead of pulling a later dish forward. */
-  #rolls .tile:nth-child(odd of :not([hidden])):has(+ .long-plate:not([hidden])) {
+  /* Use the spare half-row before a wide plate instead of pulling a later dish forward. */
+  :is(#rolls, #tempura) .tile:nth-child(odd of :not([hidden])):has(+ .long-plate:not([hidden])) {
     grid-column: 1 / -1;
     & img { float: left; width: 46%; margin-right: .85rem; }
   }
@@ -258,7 +258,7 @@ h1 span:last-child { color: var(--coral); }
 }
 @media (max-width: 18rem) {
   .grid { grid-template-columns: 1fr; }
-  #rolls .long-plate { grid-column: auto; }
+  :is(#rolls, #tempura) .long-plate { grid-column: auto; }
   .topline { flex-wrap: wrap; }
 }
 footer {
