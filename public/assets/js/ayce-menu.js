@@ -69,11 +69,11 @@ window.getDineInMenu = function (meal) {
       ucf,
       item('Rock N Roll', 'long-plates/rock-n-roll-8-pcs', '8 pcs',
         'Shrimp tempura, spicy krabmeat and avocado in soy paper with eel sauce and spicy mayo.'),
-      special('Crazy Dragon', 'crazy-dragon-roll-dark-plate-8-pcs',
+      special('Crazy Dragon', 'crazy-dragon-roll-8-pcs',
         'Shrimp tempura and seaweed salad topped with eel and avocado, with eel sauce and spicy mayo.'),
       snowWhite, monster, godzilla,
       hotGirl, aj,
-      special('First Kiss', 'first-kiss-roll-dark-plate-8-pcs',
+      special('First Kiss', 'first-kiss-roll-8-pcs',
         'Half salmon over shrimp tempura, half tuna over eel and avocado. Served with eel sauce and spicy mayo.', 'Raw'),
       dynamite, mtFuji,
       special('Sunshine', 'sunshine-roll-8-pcs',
@@ -187,27 +187,27 @@ window.getDineInMenu = function (meal) {
   }
 
   function appetizers() {
-    const edamame = item('Edamame', 'apps-kitchen-edamame');
-    const spicyEdamame = item('Spicy Edamame', 'apps-kitchen-spicy-edamame');
+    const edamame = item('Edamame', 'dine-in-v2/edamame-dark-dish');
+    const spicyEdamame = item('Spicy Edamame', 'dine-in-v2/spicy-edamame-dark-dish');
     const goldenBun = item('Golden Bun', 'dine-in-v2/golden-bun-2-pcs', '2 pcs');
-    const tunaTataki = item('Tuna Tataki', 'dine-in-v2/tuna-tataki-microgreens-2-pcs', '2 pcs', '', 'Raw');
+    const tunaTataki = item('Tuna Tataki', 'dine-in-v2/tuna-tataki-dark-plate-2-pcs', '2 pcs', '', 'Raw');
     const pepperTuna = item('Pepper Tuna', 'dine-in-v2/pepper-tuna-microgreens-2-pcs', '2 pcs', '', 'Raw');
     const springRoll = item('Spring Roll', 'dine-in-v2/spring-roll-2-pcs', '2 pcs');
-    const gyoza = item('Gyoza', 'dine-in-v2/gyoza-4-pcs', '4 pcs');
+    const gyoza = item('Gyoza', 'dine-in-v2/gyoza-dark-plate-4-pcs', '4 pcs');
     const shumai = item('Shumai', 'dine-in-v2/shumai-3-pcs', '3 pcs');
     const sesameBalls = item('Sesame Balls', 'dine-in-v2/sesame-balls-2-pcs', '2 pcs');
 
     return dinner ? [
       edamame, spicyEdamame, springRoll,
-      item('Fried Calamari', 'dine-in-v2/fried-calamari-dark-plate-4-pcs', '4 pcs'), shumai, gyoza, goldenBun,
+      item('Fried Calamari', 'dine-in-v2/fried-calamari-parsley-4-pcs', '4 pcs'), shumai, gyoza, goldenBun,
       item('Salmon Tartar', 'dine-in-v2/salmon-tartar', '2 oz', '', 'Raw'),
       item('Tuna Tartar', 'dine-in-v2/tuna-tartar', '2 oz', '', 'Raw'),
-      item('Yellowtail Jalapeño', 'dine-in-v2/yellowtail-jalapeno-2-pcs', '2 pcs', '', 'Raw'),
+      item('Yellowtail Jalapeño', 'dine-in-v2/yellowtail-jalapeno-dark-plate-2-pcs', '2 pcs', '', 'Raw'),
       item('Salmon Mango', 'dine-in-v2/salmon-mango-microgreens-2-pcs', '2 pcs', '', 'Raw'), tunaTataki,
-      pepperTuna, item('White Tuna (Escolar) Jalapeño', 'dine-in-v2/white-tuna-jalapeno', '2 pcs', '', 'Raw'),
+      pepperTuna, item('White Tuna (Escolar) Jalapeño', 'dine-in-v2/white-tuna-jalapeno-dark-plate-2-pcs', '2 pcs', '', 'Raw'),
       item('Green Mussel', 'dine-in-v2/green-mussel-2-pcs', '2 pcs'),
-      item('Creamy Shrimp', 'dine-in-v2/creamy-shrimp', '4 pcs'), sesameBalls,
-      item('Takoyaki (Octopus Ball)', 'dine-in-v2/takoyaki-bonito-flakes-2-pcs', '2 pcs')
+      item('Creamy Shrimp', 'dine-in-v2/creamy-shrimp-4-pcs', '4 pcs'), sesameBalls,
+      item('Takoyaki (Octopus Ball)', 'dine-in-v2/takoyaki-dark-plate-2-pcs', '2 pcs')
     ] : [
       edamame, spicyEdamame, goldenBun, tunaTataki, pepperTuna,
       springRoll, gyoza, shumai, sesameBalls
@@ -219,7 +219,7 @@ window.getDineInMenu = function (meal) {
     const clearSoup = item('Clear Soup', 'dine-in-v2/clear-soup-full-bowl');
     const houseSalad = item('House Salad', 'dine-in-v2/house-salad-lettuce-carrot-red-cabbage');
     const avocadoSalad = item('Avocado Salad', 'dine-in-v2/avocado-salad-dark-bowl');
-    const spicyKaniSalad = item('Spicy Kani Salad', 'salad-spicy-kani-salad');
+    const spicyKaniSalad = item('Spicy Kani Salad', 'dine-in-v2/spicy-kani-salad-dark-bowl');
     const seaweedSalad = item('Seaweed Salad', 'dine-in-v2/seaweed-salad-dark-bowl');
     const salmonSkinSalad = item('Salmon Skin Salad', 'dine-in-v2/salmon-skin-salad-dark-bowl');
     const cucumberSalad = item('Cucumber Salad', 'dine-in-v2/cucumber-salad-dark-dish');
