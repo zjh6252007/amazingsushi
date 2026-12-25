@@ -16,7 +16,7 @@ python -m http.server 8000 --directory public
 
 - 新桌卡直接用 `/qr.html`。已印的堂食桌卡 `/order.html?qr=1#apps-kitchen` 由 Vercel 按参数转到同一页，请保留此规则。普通 `/order.html` 仍是外带演示。指向 Toast 的二维码与本站无关。
 - 堂食以 AS 菜单 v12 第 1–2 页为准。`public/assets/js/ayce-menu.js` 维护午晚餐菜品、用料、份量和标识，`public/qr.html` 维护价格与规则。外带的 `menu-data.js` 与堂食独立，只有图片共用 `public/assets/img/menu-demo/`；无对应照片的菜用文字列出。
-- 扫码菜单可在顶部或分类面板切换 English / Español，首次按浏览器语言选择，之后优先读取本机偏好。按英文菜名在 `public/assets/js/ayce-es.js` 中更新西语译名和说明；价格、份量和图片沿用同一份数据。用餐规则修改时请同步检查 `qr.html` 中的两种语言。
+- 扫码菜单可在顶部或分类面板切换 English / Español，首次按浏览器语言选择，之后优先读取本机偏好。按英文菜名在 `public/assets/js/ayce-es.js` 中更新西语译名和说明；价格、份量和图片沿用同一份数据。用餐规则按纸质菜单的 7 条写在 `qr.html` 页面底部的 `#dining-rules`，“Prices & rules” 弹窗会自动显示同一份，修改时只改这一处，并同步两种语言。
 - 默认根据奥兰多的星期与时段预选，客人可手动切换。全天供应晚餐的固定节日（目前是圣诞节和元旦）写在 `public/assets/js/qr-menu.js` 开头的 `DINNER_ALL_DAY` 里，这些日期中午也默认选晚餐；增减节日时改这个列表。维护后检查两种餐段、原桌卡路径和普通外卖路径。
 - 印刷前用未登录手机扫码检查正式域名。带 Vercel 登录保护的预览地址只供内测。
 

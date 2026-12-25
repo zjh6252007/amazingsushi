@@ -301,6 +301,9 @@ h1 span:last-child { color: var(--coral); }
   :is(#rolls, #tempura) .long-plate { grid-column: auto; }
   .topline { flex-wrap: wrap; }
 }
+.rule-list { max-width: 58rem; padding-left: 1.45rem; list-style: decimal; }
+.rule-list li { margin-top: .6rem; padding-left: .2rem; }
+.rule-list li::marker { color: var(--tamago); font-weight: 700; }
 footer {
   margin-top: 3rem;
   padding: 1.5rem 0 max(2rem, env(safe-area-inset-bottom));
@@ -338,7 +341,8 @@ dialog::backdrop { background: #050607ce; }
 .sheet-head h2 { font-size: 1.45rem; }
 #section-list { padding: 0 1.15rem; }
 #switch-menu { position: sticky; bottom: 0; border-top: 1px solid var(--line); background: var(--smoke); }
-#rules, #holiday { width: min(93%, 30rem); }
+#rules { width: min(93%, 30rem); }
+#holiday { width: min(96%, 42rem); max-height: 94vh; max-height: 94dvh; }
 .holiday { padding: 0 1.15rem 1.2rem; font-size: .97rem; }
 .holiday img { width: 100%; border-radius: .9rem; background: var(--gari); }
 .holiday p { margin-top: .8rem; }
@@ -346,14 +350,25 @@ dialog::backdrop { background: #050607ce; }
 .hours-line > * { display: block; }
 .hours-line strong { color: var(--tamago); }
 .holiday p + img { margin-top: 1rem; }
+/* On a wide screen the poster sits beside the text and the sushi tree, as large as the window height allows. */
+@media (min-width: 64rem) {
+  #holiday { width: min(93%, 78rem, max(56rem, 128vh - 4rem)); }
+  .holiday {
+    display: grid;
+    grid-template: auto auto auto 1fr / 1.1fr .9fr;
+    column-gap: 1.4rem;
+    align-items: start;
+    font-size: 1.12rem;
+  }
+  .holiday img:first-child { grid-row: 1 / -1; }
+  .holiday p:first-of-type { margin-top: 0; }
+}
 .policy { padding: 0 1.15rem 1.2rem; font-size: .97rem; }
 .policy table { border-collapse: collapse; width: 100%; font-variant-numeric: tabular-nums; }
 .policy td, .policy th { padding: .53rem .18rem; text-align: right; border-bottom: 1px solid var(--line); }
 .policy th:first-child { text-align: left; }
 .policy thead, .policy strong { color: var(--tamago); }
-.policy li { margin-top: .6rem; padding-left: .85rem; border-left: 2px solid var(--coral); }
 .policy p { margin-top: 1rem; }
-.policy p:last-child { font-size: .88rem; color: var(--ink-soft); }
 #section-list button, #section-list a { width: 100%; min-height: 2.75rem; padding-block: .5rem; text-align: left; border-top: 1px solid var(--line); }
 /* The bar menu link sits under Drinks in the list. */
 #section-list a { color: var(--tamago); font-weight: 700; text-decoration: none; }
