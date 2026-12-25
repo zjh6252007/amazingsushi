@@ -161,7 +161,7 @@ window.getDineInMenu = function (meal) {
     const whiteTuna = piece('White Tuna (Escolar)', 'white-tuna-escolar', true);
     const tilapia = piece('Tilapia (Tai)', 'tilapia-tai', true);
     const spicyTuna = piece('Spicy Tuna', sushi ? 'spicy-tuna-gunkan' : 'spicy-tuna-on-cucumber', true);
-    const avocado = piece('Avocado', sushi ? 'avocado' : 'avocado-dark-plate');
+    const avocado = piece('Avocado', sushi ? 'avocado' : 'avocado-leaf-stone-plate');
     const shrimp = piece('Shrimp', sushi ? 'shrimp-ebi' : 'shrimp');
     const eel = piece('Eel', 'eel-unagi');
     const beanCurd = piece('Bean Curd (Tofu Skin)', 'bean-curd-inari');
@@ -190,7 +190,7 @@ window.getDineInMenu = function (meal) {
     const edamame = item('Edamame', 'dine-in-v2/edamame-dark-dish');
     const spicyEdamame = item('Spicy Edamame', 'dine-in-v2/spicy-edamame-dark-dish');
     const goldenBun = item('Golden Bun', 'dine-in-v2/golden-bun-2-pcs', '2 pcs');
-    const tunaTataki = item('Tuna Tataki', 'dine-in-v2/tuna-tataki-dark-plate-2-pcs', '2 pcs', '', 'Raw');
+    const tunaTataki = item('Tuna Tataki', 'dine-in-v2/tuna-tataki-light-plate-2-pcs', '2 pcs', '', 'Raw');
     const pepperTuna = item('Pepper Tuna', 'dine-in-v2/pepper-tuna-microgreens-2-pcs', '2 pcs', '', 'Raw');
     const springRoll = item('Spring Roll', 'dine-in-v2/spring-roll-2-pcs', '2 pcs');
     const gyoza = item('Gyoza', 'dine-in-v2/gyoza-dark-plate-4-pcs', '4 pcs');
@@ -221,7 +221,7 @@ window.getDineInMenu = function (meal) {
     const avocadoSalad = item('Avocado Salad', 'dine-in-v2/avocado-salad-dark-bowl');
     const spicyKaniSalad = item('Spicy Kani Salad', 'dine-in-v2/spicy-kani-salad-dark-bowl');
     const seaweedSalad = item('Seaweed Salad', 'dine-in-v2/seaweed-salad-dark-bowl');
-    const salmonSkinSalad = item('Salmon Skin Salad', 'dine-in-v2/salmon-skin-salad-dark-bowl');
+    const salmonSkinSalad = item('Salmon Skin Salad', 'dine-in-v2/salmon-skin-salad-full-bowl');
     const cucumberSalad = item('Cucumber Salad', 'dine-in-v2/cucumber-salad-dark-dish');
 
     return dinner ? [
