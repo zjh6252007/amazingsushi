@@ -199,7 +199,7 @@ window.getDineInMenu = function (meal) {
 
     return dinner ? [
       edamame, spicyEdamame, springRoll,
-      item('Fried Calamari', 'dine-in-v2/fried-calamari-4-pcs', '4 pcs'), shumai, gyoza, goldenBun,
+      item('Fried Calamari', 'dine-in-v2/fried-calamari-dark-plate-4-pcs', '4 pcs'), shumai, gyoza, goldenBun,
       item('Salmon Tartar', 'dine-in-v2/salmon-tartar', '2 oz', '', 'Raw'),
       item('Tuna Tartar', 'dine-in-v2/tuna-tartar', '2 oz', '', 'Raw'),
       item('Yellowtail Jalapeño', 'dine-in-v2/yellowtail-jalapeno-2-pcs', '2 pcs', '', 'Raw'),
@@ -220,7 +220,7 @@ window.getDineInMenu = function (meal) {
     const houseSalad = item('House Salad', 'dine-in-v2/house-salad-lettuce-carrot-red-cabbage');
     const avocadoSalad = item('Avocado Salad', 'dine-in-v2/avocado-salad-dark-bowl');
     const spicyKaniSalad = item('Spicy Kani Salad', 'salad-spicy-kani-salad');
-    const seaweedSalad = item('Seaweed Salad', 'salad-seaweed-salad');
+    const seaweedSalad = item('Seaweed Salad', 'dine-in-v2/seaweed-salad-dark-bowl');
     const salmonSkinSalad = item('Salmon Skin Salad', 'dine-in-v2/salmon-skin-salad-dark-bowl');
     const cucumberSalad = item('Cucumber Salad', 'dine-in-v2/cucumber-salad-dark-dish');
 
@@ -299,7 +299,7 @@ window.getDineInMenu = function (meal) {
       item('Chicken Tempura', 'apps-kitchen-chicken-tempura-appetizer'),
       item('Shrimp Tempura', 'long-plates/shrimp-tempura'),
       item('Kani (Krabmeat) Tempura', 'apps-kitchen-crab-stick-tempura'),
-      item('Vegetable Tempura', 'dine-in-v2/vegetable-tempura', '', 'Onion, broccoli, sweet potato, zucchini and mushroom.')
+      item('Vegetable Tempura', 'dine-in-v2/vegetable-tempura-dark-plate', '', 'Onion, broccoli, sweet potato, zucchini and mushroom.')
     ] },
     { id: 'fried-rice', group: 'Kitchen', title: 'Fried rice', items: friedRice() },
     { id: 'udon', group: 'Kitchen', title: 'Stir-fried udon noodles', items: noodles('Udon') },
