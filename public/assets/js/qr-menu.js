@@ -59,7 +59,7 @@
 
   // Keep a second copy in Sections so guests don't have to scroll back to the top.
   byId('section-list').before(languageBar.cloneNode(true));
-  // The numbered rules near the foot of the page also show in Prices & rules.
+  // The numbered rules at the top of the page also show in Prices & rules.
   rules.querySelector('.policy').append(document.querySelector('.rule-list').cloneNode(true));
   const copy = [...document.querySelectorAll('[data-es]')].map(node => [node, node.textContent]);
   const labels = [...document.querySelectorAll('[data-es-label]')].map(node => [node, node.getAttribute('aria-label')]);
@@ -348,7 +348,7 @@
   byId('switch-menu').addEventListener('click', () => {
     sections.close();
     selectMeal(meal === 'lunch' ? 'dinner' : 'lunch');
-    window.scrollTo(0, 0);
+    document.querySelector('.lead').scrollIntoView();
   });
   byId('prices').addEventListener('click', () => show(rules));
   byId('browse').addEventListener('click', () => show(sections));
