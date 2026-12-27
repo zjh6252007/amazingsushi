@@ -51,8 +51,8 @@
 
 .order-head {
   display: grid;
-  /* The text column keeps room for its longest line; the photos take the rest, up to 18rem. */
-  grid-template-columns: minmax(22rem, 1fr) minmax(0, 18rem);
+  /* The text column keeps room for its longest line; the photos take the rest, up to 22rem. */
+  grid-template-columns: minmax(22rem, 1fr) minmax(0, 22rem);
   gap: 1.5rem;
   align-items: center;
 }
@@ -79,32 +79,43 @@
 .order-meta a { text-underline-offset: .2em; }
 .order-meta a:hover { color: var(--coral); }
 
-/* Four tall photos of one size with soft corners: one on each side, and two stacked
-   between them that reach higher and lower. The files are cut to this 1:2 shape. */
+/* Four slanted stripes of exactly the same shape and size, one photo in each. The slant lifts
+   and lowers their ends by 13.4% of the width (half of tan 15deg), which the padding makes up for. */
 .order-photos {
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  align-items: center;
   gap: .625rem;
+  padding-block: 13.4%;
 }
-.order-photos div { display: grid; gap: .625rem; }
+.order-photos span {
+  position: relative;
+  aspect-ratio: 4.8;
+  border-radius: 1rem;
+  overflow: hidden;
+  transform: skewY(-15deg);
+}
+/* The photo leans back by the same angle, so the food stands straight. It is larger than its
+   stripe on every side, to fill the slanted ends and leave room for the drift below. */
 .order-photos img {
-  width: 100%;
-  aspect-ratio: 1 / 2;
-  border-radius: 1.125rem;
+  position: absolute;
+  inset: -75% -4%;
+  width: 108%;
+  max-width: none;
+  height: 250%;
   object-fit: cover;
+  transform: skewY(15deg);
 }
-/* A slow drift up and down, each photo on its own beat. The two stacked photos
-   keep nearly the same beat, so the gap between them stays open. */
+/* Keeps the shrimp tails in view. */
+.order-photos span:nth-child(4) img { object-position: 50% 10%; }
+/* The photos drift slowly along their stripes, each on its own beat. The stripes stay put. */
 @media (prefers-reduced-motion: no-preference) {
-  .order-photos img { animation: photo-float 7s ease-in-out -1s infinite alternate; }
-  .order-photos div img:last-child { animation-delay: -1.8s; }
-  .order-photos > img:first-child { animation-duration: 8s; animation-delay: -5s; }
-  .order-photos > img:last-child { animation-duration: 6s; animation-delay: -3.5s; }
+  .order-photos img { animation: photo-drift 7s ease-in-out -1s infinite alternate; }
+  .order-photos span:nth-child(2) img { animation-duration: 8s; animation-delay: -5s; }
+  .order-photos span:nth-child(3) img { animation-delay: -4.5s; }
+  .order-photos span:nth-child(4) img { animation-duration: 6s; animation-delay: -3.5s; }
 }
-@keyframes photo-float {
-  from { transform: translateY(-.35rem); }
-  to { transform: translateY(.35rem); }
+@keyframes photo-drift {
+  from { translate: -.6rem; }
+  to { translate: .6rem; }
 }
 
 /* ---------- Section links ---------- */
