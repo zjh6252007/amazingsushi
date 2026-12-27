@@ -304,7 +304,7 @@ h1 span:last-child { color: var(--coral); }
 .rule-list { padding-left: 1.45rem; list-style: decimal; }
 .rule-list li { margin-top: .6rem; padding-left: .2rem; }
 .rule-list li::marker { color: var(--tamago); font-weight: 700; }
-/* The rules open the page, so they stay compact: the meal choice and the dishes come right after. */
+/* The rules sit right above the search bar, so they stay compact: the dishes come right after. */
 #dining-rules { margin-top: .85rem; padding: .8rem 1rem .9rem; border: 1px solid var(--line); border-radius: 1rem; background: var(--nori-2); }
 #dining-rules h2 { font-size: 1.25rem; }
 #dining-rules .rule-list { margin: .5rem 0 0; font-size: .9rem; line-height: 1.4; }
