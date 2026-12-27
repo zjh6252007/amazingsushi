@@ -105,7 +105,7 @@ window.getDineInMenu = function (meal) {
   }
 
   function standardRolls() {
-    const tunaCucumber = roll('Tuna Cucumber', '', '', 'Raw');
+    const tunaCucumber = roll('Tuna Cucumber', 'dine-in-v2/tuna-cucumber-roll-6-pcs', '', 'Raw');
     const tunaAvocado = roll('Tuna Avocado', 'dine-in-v2/tuna-avocado-roll-6-pcs', '', 'Raw');
     const salmonAvocado = roll('Salmon Avocado', 'dine-in-v2/salmon-avocado-roll-6-pcs', '', 'Raw');
     const alaska = roll('Alaska', 'dine-in-v2/alaska-roll-6-pcs', 'Salmon, cucumber and avocado.', 'Raw');
@@ -126,16 +126,16 @@ window.getDineInMenu = function (meal) {
     const japanesePickleRadish = roll('Japanese Pickle Radish', 'vegetable-rolls-japanese-pickle-radish-roll');
     const california = roll('California', 'cooked-rolls-california-roll', 'Krabmeat, cucumber and avocado.');
     const crunchy = roll('Crunchy', 'dine-in-v2/crunchy-roll-6-pcs', 'Krabmeat, avocado and crunch.');
-    const salmonSkin = roll('Salmon Skin', '');
+    const salmonSkin = roll('Salmon Skin', 'dine-in-v2/salmon-skin-roll-6-pcs');
     const spicyKrabmeat = roll('Spicy Krabmeat', 'cooked-rolls-spicy-crab-roll');
     const krabmeat = roll('Krabmeat', 'cooked-rolls-crabmeat-roll');
 
     return dinner ? [
-      california, avocado, cucumber, crunchy, avocadoCucumber, roll('Mango Avocado', ''), sweetPotato,
+      california, avocado, cucumber, crunchy, avocadoCucumber, roll('Mango Avocado', 'dine-in-v2/mango-avocado-roll-6-pcs'), sweetPotato,
       asparagus, japanesePickleRadish,
       tunaAvocado, salmonSkin, tunaCucumber, tuna, salmon, spicyTuna, spicySalmon, alaska,
       philadelphia, krabmeat, roll('Spider', 'dine-in-v2/spider-roll-6-pcs'),
-      roll('Krabmeat Cheese', ''), crunchyCalifornia, salmonAvocado, spicyKrabmeat, chickenTempura,
+      roll('Krabmeat Cheese', 'dine-in-v2/krabmeat-cheese-roll-6-pcs'), crunchyCalifornia, salmonAvocado, spicyKrabmeat, chickenTempura,
       shrimpTempura
     ] : [
       tunaCucumber, tunaAvocado, salmonAvocado, alaska, philadelphia, salmon, tuna, spicySalmon,
