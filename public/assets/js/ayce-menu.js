@@ -43,7 +43,7 @@ window.getDineInMenu = function (meal) {
       'Steamed shrimp, krabmeat, cream cheese and avocado in soy paper, deep fried with eel sauce and spicy mayo.', 'Deep fried', 5);
     const aj = special('AJ', 'aj-roll-8-pcs',
       'Shrimp tempura topped with spicy krab and eel sauce.');
-    const firecracker = special('Firecracker', '',
+    const firecracker = special('Firecracker', 'firecracker-roll-5-pcs',
       'White fish, jalapeño and cream cheese, deep fried with eel sauce and spicy mayo.', 'Raw · Deep fried', 5);
 
     return dinner ? [
