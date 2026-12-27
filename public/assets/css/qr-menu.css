@@ -301,15 +301,13 @@ h1 span:last-child { color: var(--coral); }
   :is(#rolls, #tempura) .long-plate { grid-column: auto; }
   .topline { flex-wrap: wrap; }
 }
-.rule-list { padding-left: 1.45rem; list-style: decimal; }
-.rule-list li { margin-top: .6rem; padding-left: .2rem; }
-.rule-list li::marker { color: var(--tamago); font-weight: 700; }
 /* The rules sit right above the search bar, so they stay compact: the dishes come right after. */
 #dining-rules { margin-top: .85rem; padding: .8rem 1rem .9rem; border: 1px solid var(--line); border-radius: 1rem; background: var(--nori-2); }
 #dining-rules h2 { font-size: 1.25rem; }
-#dining-rules .rule-list { margin: .5rem 0 0; font-size: .9rem; line-height: 1.4; }
-#dining-rules li { margin-top: .4rem; break-inside: avoid; }
+#dining-rules .rule-list { margin: .5rem 0 0; padding-left: 1.45rem; list-style: decimal; font-size: .9rem; line-height: 1.4; }
+#dining-rules li { margin-top: .4rem; padding-left: .2rem; break-inside: avoid; }
 #dining-rules li:first-child { margin-top: 0; }
+#dining-rules li::marker { color: var(--tamago); font-weight: 700; }
 @media (min-width: 60rem) {
   #dining-rules { padding: 1rem 1.25rem 1.1rem; }
   #dining-rules .rule-list { columns: 2; column-gap: 2.5rem; font-size: .95rem; }
@@ -351,7 +349,7 @@ dialog::backdrop { background: #050607ce; }
 .sheet-head h2 { font-size: 1.45rem; }
 #section-list { padding: 0 1.15rem; }
 #switch-menu { position: sticky; bottom: 0; border-top: 1px solid var(--line); background: var(--smoke); }
-#rules { width: min(93%, 30rem); }
+#price-list { width: min(93%, 30rem); }
 #holiday { width: min(96%, 42rem); max-height: 94vh; max-height: 94dvh; }
 .holiday { padding: 0 1.15rem 1.2rem; font-size: .97rem; }
 .holiday img { width: 100%; border-radius: .9rem; background: var(--gari); }

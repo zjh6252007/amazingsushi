@@ -11,7 +11,7 @@
   const query = byId('query');
   const sections = byId('sections');
   const detail = byId('detail');
-  const rules = byId('rules');
+  const priceList = byId('price-list');
   // Seasonal and optional: qr.html can drop the holiday card and its sheet when the season is over.
   const holiday = document.querySelector('#holiday');
   const holidayCard = document.querySelector('#holiday-card');
@@ -59,8 +59,6 @@
 
   // Keep a second copy in Sections so guests don't have to scroll back to the top.
   byId('section-list').before(languageBar.cloneNode(true));
-  // The numbered rules above the search bar also show in Prices & rules.
-  rules.querySelector('.policy').append(document.querySelector('.rule-list').cloneNode(true));
   const copy = [...document.querySelectorAll('[data-es]')].map(node => [node, node.textContent]);
   const labels = [...document.querySelectorAll('[data-es-label]')].map(node => [node, node.getAttribute('aria-label')]);
 
@@ -69,7 +67,7 @@
     document.documentElement.lang = next;
     for (const [node, en] of copy) node.textContent = local(en, node.dataset.es);
     for (const [node, en] of labels) node.setAttribute('aria-label', local(en, node.dataset.esLabel));
-    for (const node of rules.querySelectorAll('.policy > [lang]')) node.hidden = node.lang !== next;
+    for (const node of priceList.querySelectorAll('.policy > [lang]')) node.hidden = node.lang !== next;
     query.placeholder = local('Search menu', 'Buscar en el menú');
     for (const button of document.querySelectorAll('.languages button')) {
       button.setAttribute('aria-pressed', String(button.value === next));
@@ -350,14 +348,14 @@
     selectMeal(meal === 'lunch' ? 'dinner' : 'lunch');
     window.scrollTo(0, 0);
   });
-  byId('prices').addEventListener('click', () => show(rules));
+  byId('prices').addEventListener('click', () => show(priceList));
   byId('browse').addEventListener('click', () => show(sections));
   byId('dish-image').onerror = event => { event.target.hidden = true; };
   if (holiday && holidayCard) {
     holidayCard.hidden = !holidayNoticeDue();
     holidayCard.addEventListener('click', () => show(holiday));
   }
-  for (const dialog of [sections, detail, rules, holiday]) {
+  for (const dialog of [sections, detail, priceList, holiday]) {
     if (!dialog) continue;
     dialog.querySelector('.close').addEventListener('click', () => dialog.close());
     dialog.addEventListener('click', event => {
