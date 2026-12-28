@@ -986,6 +986,26 @@ h2.display { font-size: clamp(2rem, 4.2vw, 3.25rem); }
   .reviews { grid-template-columns: minmax(0, 1fr); }
 }
 
+/* ---------- Privacy Policy and SMS Terms of Service ---------- */
+
+.legal > section {
+  display: grid;
+  grid-template-columns: minmax(0, 15rem) minmax(0, 40rem);
+  gap: .6rem clamp(1.5rem, 4vw, 3.5rem);
+  padding-block: 1.75rem;
+  border-top: 1px solid var(--line);
+}
+.legal > section > div { display: grid; gap: .9rem; }
+.legal h2 { font-size: 1.25rem; font-weight: 650; line-height: 1.35; }
+.legal ul { display: grid; gap: .45rem; padding-left: 1.15rem; list-style: disc; }
+.legal li::marker { color: var(--coral); }
+.legal a { text-underline-offset: .2em; }
+.legal a:hover { color: var(--coral); }
+
+@media (max-width: 860px) {
+  .legal > section { grid-template-columns: minmax(0, 1fr); }
+}
+
 /* ---------- Footer ---------- */
 
 .site-footer {
@@ -1061,12 +1081,25 @@ h2.display { font-size: clamp(2rem, 4.2vw, 3.25rem); }
 .footer-directions span { color: var(--tamago); }
 
 .footer-bottom {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: .35rem 1.75rem;
   margin-top: clamp(2.5rem, 5vw, 3.5rem);
   padding-block: 1.4rem;
   border-top: 1px solid rgb(255 252 248 / .16);
   font-size: .9rem;
   color: var(--on-nori-soft);
 }
+.footer-links { display: flex; flex-wrap: wrap; gap: 0 1.5rem; }
+.footer-links a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.75rem;
+  text-underline-offset: .2em;
+}
+.footer-links a:hover { color: var(--shari); }
 
 @media (max-width: 860px) {
   .footer-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }

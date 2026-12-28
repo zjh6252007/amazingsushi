@@ -26,12 +26,28 @@ function checkLink(link, from) {
   checkFile(file, from);
 }
 
-for (const page of ['index.html', 'menu.html', 'order.html', 'qr.html', 'drinks.html']) {
+for (const page of ['index.html', 'menu.html', 'order.html', 'qr.html', 'drinks.html', 'privacy.html', 'terms.html']) {
   checkFile(page, 'Site');
   const html = read(page);
   for (const [, url] of html.matchAll(/\b(?:src|href|poster)=["']([^"']+)["']/gi)) checkLink(url, page);
   for (const [, set] of html.matchAll(/\bsrcset=["']([^"']+)["']/gi)) {
     for (const entry of set.split(',')) checkLink(entry.trim().split(/\s+/)[0], page);
+  }
+}
+
+// The waitlist may only send texts while these two pages say this, word for word.
+const required = {
+  'privacy.html': ['All the above categories exclude text messaging originator opt-in data and consent; '
+    + 'this information won\u2019t be shared with any third parties.'],
+  'terms.html': ['Message frequency varies.', 'Message and data rates may apply.', 'Reply STOP', 'Reply HELP',
+    'Wireless carriers are not liable for delayed or undelivered messages.']
+};
+for (const [page, sentences] of Object.entries(required)) {
+  for (const words of sentences) assert(read(page).includes(words), page + ': keep the sentence "' + words + '"');
+}
+for (const page of ['index.html', 'menu.html', 'order.html', 'privacy.html', 'terms.html']) {
+  for (const link of ['privacy.html', 'terms.html']) {
+    assert(read(page).includes('href="' + link + '"'), page + ': keep the link to ' + link + ' in the footer');
   }
 }
 
