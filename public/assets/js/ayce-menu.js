@@ -128,7 +128,7 @@ window.getDineInMenu = function (meal) {
     const crunchy = roll('Crunchy', 'dine-in-v2/crunchy-roll-6-pcs', 'Krabmeat, avocado and crunch.');
     const salmonSkin = roll('Salmon Skin', 'dine-in-v2/salmon-skin-roll-6-pcs');
     const spicyKrabmeat = roll('Spicy Krabmeat', 'cooked-rolls-spicy-crab-roll');
-    const krabmeat = roll('Krabmeat', 'cooked-rolls-crabmeat-roll');
+    const krabmeat = roll('Krabmeat', 'dine-in-v2/krabmeat-roll-6-pcs');
 
     return dinner ? [
       california, avocado, cucumber, crunchy, avocadoCucumber, roll('Mango Avocado', 'dine-in-v2/mango-avocado-roll-6-pcs'), sweetPotato,
